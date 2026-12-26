@@ -4,7 +4,7 @@ Work only in this standalone checkout. Leave existing projects and other reposit
 
 ## Choose the production workflow first
 
-For original cinematic aura or Leo requests, read AGENTS.md, AURA_INTEGRATION.md, visual_profiles.json, .agents/skills/what-if-aura-blender/SKILL.md and .agents/workflows/what-if-aura.md. The selected profile governs character identity and render settings. Preserve the supplied Leo rig unchanged. Follow the 20-second pilot approval gate; do not run the legacy benchmark on these requests as a substitute. The existing steps below apply to the legacy 24 FPS demo only.
+For original cinematic aura requests, read AGENTS.md, AURA_INTEGRATION.md, visual_profiles.json, .agents/skills/what-if-aura-blender/SKILL.md and .agents/workflows/what-if-aura.md. The selected profile governs character identity and render settings. Create a new original character, then preserve its approved master rig unchanged. Follow the 20-second pilot approval gate; do not run the legacy benchmark on these requests as a substitute. The existing steps below apply to the legacy 24 FPS demo only.
 
 1. Run `bash setup.sh doctor` and `bash setup.sh test`. Check RAM and free storage. Reuse the existing Python audio environment. Ask before installing anything. Keep all credentials and artwork private. Do not change remote access, expose port 9876, install Rosetta or spend money.
 2. Inspect the Blender MCP connection with get_addon_status and get_scene_info. Never claim a live connection from a port check. If disconnected, ask me to open Blender, press N over the 3D view and start the server from the MCP add-on panel. Continue independent preparation.
