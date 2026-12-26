@@ -164,7 +164,11 @@ light('Warm key',(-3,-5,6),(1,.82,.65),500,4);light('Cool fill',(4,-3,4),(.64,.8
 cd=b.data.cameras.new('Camera');cam=b.data.objects.new('Camera',cd);stage.objects.link(cam);s.camera=cam;cd.type='ORTHO';cd.ortho_scale=5.4
 def camera(p,target=(0,0,1.65)):
  cam.location=p;cam.rotation_euler=(Vector(target)-cam.location).to_track_quat('-Z','Y').to_euler()
-camera((4,-8,3.2));rig.animation_data.action=demoac;s.frame_set(1)
+cd.ortho_scale=6.4
+for f in range(1,301):
+ u=max(0,min(1,(f-91)/60));lift=.8*sin(pi*u)**2
+ camera((3,-8,2.8+lift),(0,0,1.7+lift));cam.keyframe_insert('location',frame=f);cam.keyframe_insert('rotation_euler',frame=f)
+rig.animation_data.action=demoac;s.frame_set(1)
 b.ops.object.select_all(action='DESELECT');rig.select_set(True);b.context.view_layer.objects.active=rig
 for screen in b.data.screens:
  for area in screen.areas:
@@ -175,6 +179,7 @@ if '--build-only' in sys.argv:sys.exit(0)
 # stills, use EEVEE if supported, fallback caller can specify CPU Cycles
 if '--cycles' in sys.argv:
  s.render.engine='CYCLES';s.cycles.samples=8;s.cycles.use_denoising=False
+cam.animation_data_clear();cd.ortho_scale=5.4
 s.render.resolution_x=960;s.render.resolution_y=720
 rig.animation_data.action=None
 for q in rig.pose.bones:q.location=(0,0,0);q.rotation_euler=(0,0,0)
