@@ -9,7 +9,17 @@ class AuraIntegrationTests(unittest.TestCase):
     def test_profiles(self):
         profiles = p.load_profiles()
         self.assertEqual(profiles["aura"]["final"]["fps"] * 600, 36000)
-        self.assertEqual(set(profiles), {"aura"})
+        self.assertEqual(set(profiles), {"aura","fantasy"})
+
+        self.assertEqual(profiles["fantasy"]["final"]["fps"],30)
+        self.assertEqual(profiles["fantasy"]["allowed_final_fps"],[30,60])
+
+    def test_fantasy_video_contract(self):
+        profile=p.load_profiles()["fantasy"]
+        data={"streams":[{"codec_type":"video","codec_name":"h264","width":1920,"height":1080,"avg_frame_rate":"30/1","r_frame_rate":"30/1","duration":"20","nb_read_frames":"600"},{"codec_type":"audio","codec_name":"aac","sample_rate":"48000","channels":2}],"format":{"duration":"20"}}
+        self.assertTrue(all(p.check_probe(data,profile["final"],profile["audio"],Fraction(20)).values()))
+        data["streams"][0]["r_frame_rate"]="24/1"
+        with self.assertRaises(ValueError):p.check_probe(data,profile["final"],profile["audio"],Fraction(20))
 
     def test_master_integrity(self):
         with tempfile.TemporaryDirectory() as d:
@@ -45,3 +55,4 @@ class AuraIntegrationTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
