@@ -8,6 +8,10 @@ A standalone Blender 2.5D starter for Antigravity on Apple Silicon. Turn a small
 
 For a new original cinematic story, read [AGENTS.md](AGENTS.md), the [Aura integration guide](AURA_INTEGRATION.md), the [production skill](.agents/skills/what-if-aura-blender/SKILL.md) and the [Antigravity workflow](.agents/workflows/what-if-aura.md). Use `aura` (1080p/60 FPS) with a newly approved original character and preserve its master asset for future stories. Preview at 720p/30 FPS for 20 seconds before approval. Run `python3 aura_pipeline.py validate` and `python3 -m unittest -v test_aura_pipeline`. This is an agent-driven workflow, not a new 60 FPS renderer; the legacy demo below is unchanged.
 
+## Blocky fantasy stories
+
+For an original fantasy story read [FANTASY_INTEGRATION.md](FANTASY_INTEGRATION.md), the [fantasy skill](.agents/skills/roblox-fantasy-story-blender/SKILL.md) and [workflow](.agents/workflows/roblox-fantasy.md). Select `fantasy` (1080p/30 FPS, optional native 60 FPS). The original R6-style hero generator and expression atlas generator are in `characters/fantasy/`. The editable master is provided separately; do not publish private character assets. Both profiles share preflight, privacy, Kokoro/FFmpeg requirements and the 20-second approval gate; their rigs and visual settings remain separate.
+
 ## First run on Mac
 
 In Terminal, from the folder where you keep your projects, run once
@@ -67,4 +71,5 @@ Append `--drive "/absolute/path/to/existing/mounted/Google Drive/folder"` to mir
 The demo builds original flat meshes with animated transforms, two-link leg motion and perspective parallax. It uses CPU Cycles emission for headless portability. It does not bundle the private V3.1 drawings, a Grease Pencil rig, phoneme recognition, music or sound effects. Live MCP and remote Drive verification are local agent steps. Natural-language interpretation is handled by Antigravity.
 
 Tested in Linux Blender 4.3.2 with FFmpeg using silent mode. The two-shot park test rendered end to end. The 15-second pier file was built and selected 720p frames rendered. Test interactive playback, Apple Silicon, Kokoro and Drive on your own machine before production.
+
 
