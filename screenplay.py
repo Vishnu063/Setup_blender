@@ -23,11 +23,14 @@ def parse(text, narrator='am_michael', actor='am_fenrir'):
     for i,block in enumerate(re.split(r'\n\s*\n',text.strip()),1):
         lines=block.splitlines()
         place,action,duration='park','idle','10'
+        camera,fx='auto','none'
         if lines and lines[0].startswith('['):
-            header=re.fullmatch(r'\[(park|pier) (idle|walk|run|fly) (\d+)\]',lines.pop(0))
+            header=re.fullmatch(r'\[(park|pier) (idle|walk|run|fly) (\d+)(?: (wide|close|track|auto) (none|spark|pulse|burst))?\]',lines.pop(0))
             if not header:
                 raise ValueError(f'Shot {i}: expected [park fly 10] or similar')
-            place,action,duration=header.groups()
+            place,action,duration,angle,effect=header.groups()
+            if angle:
+                camera,fx=angle,effect
         seconds=int(duration)
         if not 1<=seconds<=60:
             raise ValueError(f'Shot {i}: duration must be 1–60 seconds')
@@ -45,7 +48,7 @@ def parse(text, narrator='am_michael', actor='am_fenrir'):
             raise ValueError(f'Shot {i}: empty script')
         result.append(dict(location=place,action=action,seconds=seconds,
                            move=0 if action=='idle' else min(seconds,6),
-                           speech=speech,character_voice=actor,drop=False))
+                           camera=camera,fx=fx,speech=speech,character_voice=actor,drop=False))
     return result
 
 def timestamp(seconds):

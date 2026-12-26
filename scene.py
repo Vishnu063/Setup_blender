@@ -171,6 +171,16 @@ for group in legs+arms:
         if part in parts:
             paint(ob,part)
 flying=job['action']=='fly'
+effect=job.get('fx','none')
+camera=job.get('camera','auto')
+# Keep the pier and framing continuous across the text storyboard cuts.
+origin=job.get('origin',0)
+sparks=[]
+if effect!='none':
+    for i in range(22):
+        sparks.append(oval(0,0,.012,.026,.18,'74edff' if i%3 else 'f7fffc','Mote'))
+    core=oval(0,0,.039,.039,-.25,'e8ffff','Light')
+    halo=oval(0,0,.062,.062,-.24,'29d9ff','Corona')
 peak=0
 for f in range(1,sc.frame_end+1):
     t=(f-1)/24
@@ -183,11 +193,25 @@ for f in range(1,sc.frame_end+1):
         x=min(6,job['move']*2)*travel
         bob=swing=0
         feet=[(x+side*.13-height*(.24+side*.06),lift+height*(.09+.05*side*sin(4*t))) for side in (-1,1)]
+    x+=origin
+    feet=[(px+origin,pz) for px,pz in feet]
     dt=t-job['move']
     turn=ease((dt-.4)/.65)-ease((dt-job['hold'])/.65)
     reach=ease((dt-job['hold'])/.85)
     if not job.get('drop',job['location']=='pier'):
         reach=0
+    if effect!='none':
+        beat=(.5+.5*cos(2*pi*1.22*t))**5
+        power={'spark':.18,'pulse':.34+.52*beat,'burst':.3+.7*ease(t/.9)}[effect]
+        px=x+.61+.047*sin(3*t)
+        pz=1.37+lift+.083*cos(2*t)
+        key(core,px,pz,0,.58+power,.58+power)
+        key(halo,px,pz,0,.68+power,.68+power)
+        for n,mote in enumerate(sparks):
+            angle=2*pi*n/len(sparks)+t*.74
+            r=(.64+.12*sin(4*t+n))*power
+            size=.35+.62*power
+            key(mote,px+r*cos(angle),pz+r*sin(angle),angle,size,size)
     key(shadow,x,0,0,1/(1+lift),1)
     hip=.733+bob+lift
     for i,(a,b,k,shoe) in enumerate(legs):
@@ -233,12 +257,22 @@ for f in range(1,sc.frame_end+1):
     key(drop,x+.62,z+.44,0,reach,reach)
     push=0 if flying else ease((dt-.2)/2)
     key(co,x+.34-.21*push,.89+.36*push+lift*1.04)
-    co.location.y=-5.6+1.55*push
+    distance=5.6-1.55*push
+    if camera=='wide':
+        distance=6.45-.53*ease(t/job['seconds'])
+        key(co,x+.49,1.02+lift)
+    elif camera=='close':
+        distance=2.96-.31*ease(t/job['seconds'])
+        key(co,x+.19,1.4+lift)
+    elif camera=='track':
+        distance=5.82+.5*ease(t/job['seconds'])
+        key(co,x+.42,.98+lift)
+    co.location.y=-distance
     co.keyframe_insert(data_path='location',frame=f)
     for o,rx,rz in rain:
         ry=(rz-min(t,job['move']+.4)*2.8)%4-1
         visible=0 if abs(rx-x)<.42 and abs(ry-hz)<.49 else 1
         key(o,rx,ry,.12,visible,visible)
-(root/'metrics.json').write_text(json.dumps({'peak_leg_reach':peak,'travel':x}))
+(root/'metrics.json').write_text(json.dumps({'peak_leg_reach':peak,'travel':x-origin}))
 sc.frame_set(1)
 bpy.ops.wm.save_as_mainfile(filepath=str(root/'shot.blend'))

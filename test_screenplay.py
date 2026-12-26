@@ -42,3 +42,10 @@ class ScriptTests(unittest.TestCase):
             job=parse('[park idle 1]\nHi\nMax: Wow!')[0]
             with self.assertRaises(ValueError):
                 sound(job,Path(tmp),False)
+    def test_directed_pilot(self):
+        jobs=parse((Path(__file__).parent/'stories/signal.txt').read_text())
+        self.assertEqual(sum(j['seconds'] for j in jobs),15)
+        self.assertEqual([j['camera'] for j in jobs],['wide','close','track'])
+        self.assertEqual([j['fx'] for j in jobs],['spark','pulse','burst'])
+        with self.assertRaises(ValueError):
+            parse('[pier fly 4 wide typo]\nHello')

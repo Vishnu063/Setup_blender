@@ -1,0 +1,8 @@
+[pier walk 5 wide spark]
+Narrator: Every night, the same blue light followed you home.
+
+[pier idle 4 close pulse]
+Max: Wait. Is it copying my heartbeat?
+
+[pier fly 6 track burst]
+Narrator: You took one deep breath. The whole harbor fell away beneath your feet.

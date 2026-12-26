@@ -1,3 +1,5 @@
+For What If stories, follow [.agents/workflows/what-if.md](.agents/workflows/what-if.md) first.
+
 # Instructions for the local Antigravity agent
 
 Work only in this standalone checkout. Leave existing projects and other repositories untouched. Use this as the production brief when I say "run the Blender setup".

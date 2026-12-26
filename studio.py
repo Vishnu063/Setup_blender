@@ -116,8 +116,23 @@ def main():
             parser.error('--first must be positive')
         jobs=jobs[:args.first]
     parts=artwork(args.art)
+    origin=0
+    place=None
     for job in jobs:
         job['art']=parts
+        if job['location']!=place:
+            origin=0
+        place=job['location']
+        if job.get('camera','auto')!='auto':
+            job['origin']=origin
+            if job['action']=='walk':
+                origin+=.58*max(2,round(2*job['move']))
+            elif job['action']=='run':
+                origin+=.76*max(2,round(3*job['move']))
+            elif job['action']=='fly':
+                origin+=min(6,2*job['move'])
+            if origin>13:
+                origin=0
     assert jobs
     for j in jobs:
         validate(j)

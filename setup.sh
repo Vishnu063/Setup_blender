@@ -29,8 +29,20 @@ with socket.socket() as s:
     print('Local port 9876 listening (MCP handshake still required)',s.connect_ex(('127.0.0.1',9876))==0)
 PY
     ;;
+  episode)
+    stage="${2:-pilot}"
+    story="${3:-stories/signal.txt}"
+    shift "$(( $# < 3 ? $# : 3 ))"
+    case "$stage" in
+      plan) set -- --plan "$@" ;;
+      pilot) set -- --first 3 --height 720 "$@" ;;
+      audio) set -- --height 1080 --audio-only "$@" ;;
+      final) set -- --height 1080 "$@" ;;
+      *) echo 'Choose plan, pilot, audio or final'; exit 2 ;;
+    esac
+    exec "$python" studio.py "$story" "$@" ;;
   preview) shift; exec "$python" studio.py stories/pier.json --open --build-only "$@" ;;
   render) shift; exec "$python" studio.py "$@" ;;
   test) exec "$python" -m unittest -v ;;
-  *) echo 'Choose doctor, preview, render, test or install-audio'; exit 1 ;;
+  *) echo 'Choose doctor, episode, preview, render, test or install-audio'; exit 1 ;;
 esac

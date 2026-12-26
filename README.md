@@ -1,4 +1,26 @@
 # Setup Blender
+## Antigravity episode workflow
+
+Open this checkout as a local Antigravity workspace. Paste **Read .agents/workflows/what-if.md and run the 15-second Signal pilot. Keep full production paused.** If the workspace offers /what-if, you can select it directly. [Read the workflow](.agents/workflows/what-if.md).
+
+From the project root, try the included original demo.
+
+```bash
+bash setup.sh episode plan
+bash setup.sh episode pilot
+```
+
+Pilot renders the first three shots with Kokoro at 720p. For silent diagnostics append the story path and --silent-test. For your own story use the four stages below. Render the full film only after checking the pilot.
+
+```bash
+bash setup.sh episode plan private/story.txt --seconds 600
+bash setup.sh episode pilot private/story.txt
+bash setup.sh episode audio private/story.txt --seconds 600
+bash setup.sh episode final private/story.txt --seconds 600
+```
+
+[The Signal](stories/signal.txt) demonstrates optional direction. Extend a normal header with a camera and effect, for example **[pier fly 6 track burst]**. Camera choices are wide, close, track or auto. Effects are none, spark, pulse or burst. Both fields must be supplied together. Explicit wide, close and track shots carry horizontal position across matching sets until a set change or the next reset after 13 units. A new shot resets pose, weather and altitude. Use intentional cuts. The current effect is a small cyan light and animated particle ring. The shot vocabulary is limited, so create new artwork and poses for different events.
+
 
 ## Your own script and drawings
 
