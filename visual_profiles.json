@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "profiles": {
+    "aura": {
+      "skill": ".agents/skills/what-if-aura-blender/SKILL.md",
+      "character_policy": "original_aura_cast",
+      "renderer": "BLENDER_EEVEE",
+      "final": {"width": 1920, "height": 1080, "fps": 60},
+      "preview": {"width": 1280, "height": 720, "fps": 30},
+      "pilot_seconds": 20,
+      "audio": {"engine": "kokoro-onnx", "sample_rate": 48000, "channels": 2},
+      "m1_8gb": {"workers": 1, "preview_samples": 12, "final_samples": 32, "crowd_instances": true, "cloth": "bone_driven", "checkpoint_per_shot": true}
+    },
+    "leo": {
+      "skill": ".agents/skills/what-if-aura-blender/SKILL.md",
+      "character_policy": "preserve_approved_leo",
+      "master": "private/characters/Leo-Rigged.blend",
+      "rig": "LEO_RIG",
+      "renderer": "BLENDER_EEVEE",
+      "final": {"width": 1920, "height": 1080, "fps": 30},
+      "preview": {"width": 1280, "height": 720, "fps": 30},
+      "pilot_seconds": 20,
+      "audio": {"engine": "kokoro-onnx", "sample_rate": 48000, "channels": 2},
+      "m1_8gb": {"workers": 1, "preview_samples": 12, "final_samples": 32, "crowd_instances": true, "cloth": "bone_driven", "checkpoint_per_shot": true}
+    }
+  }
+}
