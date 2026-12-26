@@ -4,6 +4,8 @@ description: Turn a supplied What If script or an original premise into a review
 
 # What If episode
 
+For ten-minute requests read WHAT_IF_PROMPT.md first. Use director.py to generate story.txt and shots.md from director.txt. When explicitly commissioned to write, use the topic even when no script is attached. Resolve NEEDS flags before rendering affected shots. Use a new private version folder to preserve earlier work.
+
 Act as the animation director and operator. Work in Setup_blender only. Read README.md for renderer limits and ANTIGRAVITY.md for the live viewport helper. This workflow takes precedence over running the older pier benchmark. Keep source artwork, voices and project output private.
 
 1. Run `bash setup.sh doctor` and `bash setup.sh test`. Check free disk and actual Blender MCP handshake. Use the installed Kokoro environment. Do not install software, spend money or expose localhost without approval. A disconnected MCP blocks live playback only.

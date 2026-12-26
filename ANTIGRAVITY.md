@@ -24,6 +24,6 @@ Use the optional second argument for a named scene. Append only once. Preserve u
 
 ## Script mode takes precedence for user films
 
-Use the README text format and stories/flying.txt as a syntax example only. Keep the user's actual words and scene order. Put any converted copy in private/story.txt. Preserve original files. If the user has not provided the requested screenplay, only test the demo and ask for the script. Do not substitute the demo for the film.
+Use the README text format and stories/flying.txt as a syntax example only. Keep the user's actual words and scene order. Put any converted copy in private/story.txt. Preserve original files. If the user specifically promised a script and has not supplied it, only test the demo and ask for the script. Do not substitute the demo for the film.
 
 Use Max unless artwork is provided. Inspect the art, use --art for compatible parts and explain any missing poses or unsupported assets. Do not stretch a whole character onto the head or invent rigging results. Check --plan, then --first 1 with audio. Confirm the user approves the look. For ten minutes run --seconds 600 --height 1080 --audio-only and inspect line timing before the full render. Verify both stream durations and delivery. Keep the source script, editable files and drawings private.

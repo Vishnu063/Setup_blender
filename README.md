@@ -1,3 +1,5 @@
+For a ten-minute What If screenplay, use [WHAT_IF_PROMPT.md](WHAT_IF_PROMPT.md). Run `python3 director.py private/<episode>/director.txt` in a new episode folder to generate story.txt and shots.md. Regeneration replaces both derived files. Keep edits in director.txt.
+
 # Setup Blender
 ## Antigravity episode workflow
 
