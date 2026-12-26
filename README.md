@@ -1,0 +1,65 @@
+# Setup Blender
+
+A standalone Blender 2.5D starter for Antigravity on Apple Silicon. Turn a small JSON storyboard into editable Blender scenes and a 16:9 video with local Kokoro speech. No other Git project is required.
+
+**Start here.** Open this folder in a local Antigravity workspace and say “Read ANTIGRAVITY.md and run the Blender setup.” [Local agent instructions](ANTIGRAVITY.md) include a safe live preview and the handoff for existing V3.1 art.
+
+## First run on Mac
+
+In Terminal, from the folder where you keep your projects, run once
+
+```bash
+git clone https://github.com/Vishnu063/Setup_blender.git
+cd Setup_blender
+bash setup.sh doctor
+bash setup.sh test
+```
+
+If you downloaded a ZIP, extract it and open Terminal in that folder instead. Use Python 3.10+ and Blender with Cycles support. The launcher looks for Blender on PATH or in /Applications. Override with the BLENDER environment variable if needed. Install missing FFmpeg tools with `brew install ffmpeg`. Blender MCP is optional for command-line renders.
+
+## Choose a first test
+
+**Silent test without downloads** — renders 240 frames in two shots, at 640×360.
+
+```bash
+bash setup.sh render stories/park.json --silent-test --height 360
+```
+
+**With audio** — the launcher checks .venv and the existing WhatIf_SuperSpeed/.venv_audio under Antigravity scratch. Override with PYTHON pointing at a Python executable. The model search checks private/ then the old scratch project. Keep trusted kokoro-v1.0.onnx and voices-v1.0.bin there. If needed, use the [Kokoro ONNX release page](https://github.com/thewh1teagle/kokoro-onnx/releases) and install the Python package with `bash setup.sh install-audio` (requires uv). No automatic downloads during rendering by this project. A missing voice or dependency stops a narrated run.
+
+```bash
+bash setup.sh preview
+bash setup.sh render stories/pier.json
+bash setup.sh render stories/park.json
+bash setup.sh render stories/pier.json --height 1080
+```
+
+Preview opens the first editable scene separately. Use Material Preview, View → Cameras → Active Camera and Space to play. The MP4 carries sound. To use the current window through MCP, follow ANTIGRAVITY.md. If MCP is missing, run `uvx mcp-for-blender setup`, select Antigravity and restart both applications. Keep the add-on on localhost.
+
+## Make another story
+
+Copy [pier.json](stories/pier.json) or [park.json](stories/park.json). Each array entry becomes one shot. Example
+
+```json
+[
+  {"location":"park","seconds":10,"action":"walk","move":4,
+   "hoodie":"ffb320","speech":[[5,"am_fenrir","Where did the rain go?"]]}
+]
+```
+
+- location accepts park or pier. Set seconds to 1–60 whole seconds. Set action to walk, run or idle. Use move for movement duration in seconds, zero for idle. Start with short moves under six seconds so the actor stays inside the illustrated set.
+- Speech entries specify the start second, Kokoro voice and line. Use an empty array for no dialogue. Overlapping lines or speech exceeding the shot fail. Max uses am_fenrir by default. Set character_voice to change which speaker animates the mouth. Other voices are off-screen. The mouth opens with sound energy. This is approximate.
+- The camera follows movement and pushes closer after the stop. The optional hold sets seconds after the stop before reaching for the drop. The examples demonstrate a limited set of gestures. Check the generated action against each story.
+- Render with `bash setup.sh render stories/my_story.json`. Default 720p at 24 fps. 60 shots of 10 seconds each give 14,400 frames. Review short shots before a long render. Allow room for PNGs.
+
+## Outputs and recovery
+
+Read the Output line in Terminal. Each output/run folder contains numbered shots, editable shot.blend, speech.wav, job.json, metrics.json, frames and shot.mp4. The assembled film.mp4 or silent-test.mp4 and ffprobe report.json are at the run root. Run the same command to reuse finished shots and skip existing frames. If interrupted during a PNG write, move the incomplete frame aside before resuming. To force a rebuild, rename the run directory. The cache tracks story, script and model file contents but not local Blender updates or hand edits.
+
+Append `--drive "/absolute/path/to/existing/mounted/Google Drive/folder"` to mirror the final MP4 and report into Setup_blender/run. Matching local SHA-256 checks confirm the copy. Verify cloud sync separately. No credentials in Git. Never publish private material in this public repository.
+
+## Scope and validation
+
+The demo builds original flat meshes with animated transforms, two-link leg motion and perspective parallax. It uses CPU Cycles emission for headless portability. It does not bundle the private V3.1 drawings, a Grease Pencil rig, phoneme recognition, music or sound effects. Live MCP and remote Drive verification are local agent steps. Natural-language interpretation is handled by Antigravity.
+
+Tested in Linux Blender 4.3.2 with FFmpeg using silent mode. The two-shot park test rendered end to end. The 15-second pier file was built and selected 720p frames rendered. Test interactive playback, Apple Silicon, Kokoro and Drive on your own machine before production.

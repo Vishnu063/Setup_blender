@@ -1,0 +1,8 @@
+[
+  {"location":"park","seconds":5,"action":"run","move":2,"speech":[
+    [2.5,"am_fenrir","Did you see that?"]
+  ]},
+  {"location":"park","seconds":5,"action":"idle","move":0,"speech":[
+    [0.4,"am_michael","For once, Max stood still and listened."]
+  ]}
+]
