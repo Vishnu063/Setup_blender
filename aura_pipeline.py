@@ -20,14 +20,14 @@ def load_profiles(root=ROOT):
     if data["schema_version"] != 1:
         raise ValueError("Unsupported profiles schema")
     profiles = data["profiles"]
-    if set(profiles) != {"aura"}:
-        raise ValueError("Expected aura profile")
+    if set(profiles) != {"aura", "fantasy"}:
+        raise ValueError("Expected aura and fantasy profiles")
     for name, p in profiles.items():
         if p["pilot_seconds"] != 20 or p["m1_8gb"]["workers"] != 1:
             raise ValueError("Pilot and worker constraints violated")
         for phase, width, height, fps in [
             ("preview", 1280, 720, 30),
-            ("final", 1920, 1080, 60)
+            ("final", 1920, 1080, 60 if name == "aura" else 30)
         ]:
             if p[phase] != dict(width=width, height=height, fps=fps):
                 raise ValueError(f"Invalid {name} {phase} resolution or FPS")
@@ -38,16 +38,18 @@ def load_profiles(root=ROOT):
         skill = root / p["skill"]
         parts = skill.read_text(encoding="utf-8").split("---", 2)
         if len(parts) != 3 or parts[0] or not re.search(
-            r"^name: what-if-aura-blender$", parts[1], re.M
+            r"^name: " + re.escape(skill.parent.name) + r"$", parts[1], re.M
         ) or not re.search(r"^description: .+$", parts[1], re.M):
             raise ValueError("Invalid skill front matter")
-        if skill.parent.name != "what-if-aura-blender":
+        if skill.parent.name != ("what-if-aura-blender" if name == "aura" else "roblox-fantasy-story-blender"):
             raise ValueError("Skill name and folder mismatch")
         if not all(f"## {i}." in parts[2] for i in range(1, 7)):
             raise ValueError("Skill sections missing")
     if profiles["aura"]["character_policy"] != "original_aura_cast":
         raise ValueError("Aura must use original assets")
-    for f in ("AGENTS.md", "AURA_INTEGRATION.md", ".agents/workflows/what-if-aura.md"):
+    if profiles["fantasy"]["character_policy"] != "original_fantasy_r6_cast" or profiles["fantasy"]["allowed_final_fps"] != [30, 60]:
+        raise ValueError("Fantasy must use original assets, at 30 or 60 FPS")
+    for f in ("FANTASY_INTEGRATION.md", ".agents/workflows/roblox-fantasy.md", "AGENTS.md", "AURA_INTEGRATION.md", ".agents/workflows/what-if-aura.md"):
         if not (root / f).is_file():
             raise ValueError(f"Missing integration file: {f}")
     return profiles
@@ -88,7 +90,7 @@ def check_probe(data, settings, audio, seconds):
 
 def record_lesson(path, profile, defect, fix, evidence, result):
     fields = dict(profile=profile, defect=defect, fix=fix, evidence=evidence, result=result)
-    if profile not in {"aura"} or any(not s.strip() for s in fields.values()):
+    if profile not in {"aura", "fantasy"} or any(not s.strip() for s in fields.values()):
         raise ValueError("Lesson requires profile, defect, fix, evidence and result")
     fields["utc"] = dt.datetime.now(dt.timezone.utc).isoformat()
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -117,11 +119,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("validate")
-    d = sub.add_parser("doctor"); d.add_argument("profile", choices=["aura"]); d.add_argument("--master")
+    d = sub.add_parser("doctor"); d.add_argument("profile", choices=["aura","fantasy"]); d.add_argument("--master")
     f = sub.add_parser("fingerprint"); f.add_argument("path")
     m = sub.add_parser("verify-master"); m.add_argument("path"); m.add_argument("sha256")
-    v = sub.add_parser("check-video"); v.add_argument("profile", choices=["aura"]); v.add_argument("phase", choices=["preview","final"]); v.add_argument("path"); v.add_argument("seconds", type=Fraction)
-    l = sub.add_parser("lesson"); l.add_argument("profile", choices=["aura"])
+    v = sub.add_parser("check-video"); v.add_argument("profile", choices=["aura","fantasy"]); v.add_argument("phase", choices=["preview","final"]); v.add_argument("path"); v.add_argument("seconds", type=Fraction); v.add_argument("--fps", type=int)
+    l = sub.add_parser("lesson"); l.add_argument("profile", choices=["aura","fantasy"])
     for key in ("defect","fix","evidence","result"): l.add_argument(key)
     args = parser.parse_args()
     try:
@@ -137,7 +139,13 @@ def main():
         elif args.command == "check-video":
             data = json.loads(subprocess.check_output(["ffprobe","-v","error","-count_frames","-show_streams","-show_format","-of","json", args.path]))
             p = profiles[args.profile]
-            print(json.dumps(check_probe(data, p[args.phase], p["audio"], args.seconds), indent=2))
+            settings = dict(p[args.phase])
+            if args.fps is not None:
+                allowed = p.get("allowed_final_fps", [settings["fps"]]) if args.phase == "final" else [settings["fps"]]
+                if args.fps not in allowed:
+                    raise ValueError("Unsupported FPS for this profile/phase")
+                settings["fps"] = args.fps
+            print(json.dumps(check_probe(data, settings, p["audio"], args.seconds), indent=2))
         elif args.command == "lesson":
             record_lesson(LEDGER, args.profile, args.defect, args.fix, args.evidence, args.result)
             print("Lesson saved to private ledger")
@@ -148,3 +156,4 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
