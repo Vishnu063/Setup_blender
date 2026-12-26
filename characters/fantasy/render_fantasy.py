@@ -2,7 +2,9 @@ import os
 import bpy as b,sys,json
 from pathlib import Path
 from mathutils import Vector
+from math import sin,pi
 p=Path(os.environ.get('FANTASY_OUTPUT', 'private/characters/fantasy')).resolve();s=b.context.scene;rig=b.data.objects['FANTASY_R6_RIG'];cam=s.camera
+cam.animation_data_clear()
 s.render.engine='CYCLES';s.cycles.samples=12;s.cycles.use_denoising=False;s.cycles.max_bounces=2;s.render.threads_mode='FIXED';s.render.threads=8
 def camera(pos,target=(0,0,1.65),scale=4.0):
  cam.location=pos;cam.rotation_euler=(Vector(target)-cam.location).to_track_quat('-Z','Y').to_euler();cam.data.ortho_scale=scale
@@ -21,5 +23,5 @@ else:
  camera((3,-8,2.8),(0,0,1.7),6.1)
  frames=p/'frames';frames.mkdir(exist_ok=True)
  for f in range(1,301):
-  s.frame_set(f);s.render.filepath=str(frames/f'{f:04}.png')
+  s.frame_set(f);u=max(0,min(1,(f-91)/60));lift=.8*sin(pi*u)**2;camera((3,-8,2.8+lift),(0,0,1.7+lift),6.1);s.render.filepath=str(frames/f'{f:04}.png')
   if not Path(s.render.filepath).exists():b.ops.render.render(write_still=True)
