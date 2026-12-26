@@ -186,7 +186,7 @@ def main():
             verify(clip,j['seconds'],args.height)
             continue
         run(BLENDER,'-b',blend,'-t','4','--python-expr','import bpy; bpy.context.scene.render.use_overwrite=False','-a')
-        run('ffmpeg','-loglevel','error','-y','-framerate',24,'-start_number',1,'-i',d/'frame_%04d.png','-i',d/'speech.wav','-c:v','libx264','-crf',17,'-pix_fmt','yuv420p','-c:a','aac','-ar',48000,clip)
+        run('ffmpeg','-loglevel','error','-y','-framerate',24,'-start_number',1,'-i',d/'frame_%04d.png','-i',d/'speech.wav','-c:v','libx264','-crf',15 if args.comic else 17,'-pix_fmt','yuv420p','-c:a','aac','-ar',48000,clip)
         verify(clip,j['seconds'],args.height)
         (d/'verified').touch()
     if args.build_only:

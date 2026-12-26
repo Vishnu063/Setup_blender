@@ -39,7 +39,13 @@ def arena(rect, oval, shape):
     for i in range(60):
         a=rng.uniform(-3,17)
         h=rng.choice([.68,.91,1.12,1.33])
-        oval(a,h,.1,.14,2.51+i*.0001,rng.choice(['442e46','364159','75384b']),'Crowd')
+        tone=rng.choice(['442e46','364159','75384b'])
+        depth=2.51+i*.0001
+        oval(a,h-.16,.154,.107,depth+.004,tone,'Shoulders')
+        oval(a,h,.092,.113,depth,tone,'Crowd')
+        if i%3==0:
+            oval(a,h+.066,.145,.021,depth-.005,'aa6846','Hat brim')
+            rect(a,h+.11,.15,.09,depth-.004,'be794a','Hat')
     for i in range(-5,23):
         rect(i,.2,.095,1.65,2.1,'61372c')
     for z in (.32,.83):
@@ -85,7 +91,7 @@ def balloon(job,oval,shape,mats):
     data.align_x='CENTER'
     data.align_y='CENTER'
     data.size=.075
-    data.offset=0
+    data.offset=.0018
     data.materials.append(mats['0b1220'])
     text=bpy.data.objects.new('Dialogue',data)
     bpy.context.collection.objects.link(text)

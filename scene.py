@@ -49,7 +49,7 @@ def shape(name,points,y,col,x=0,z=0):
 def rect(x,z,w,h,y,c,name='Set'):
     return shape(name,[(-w/2,-h/2),(w/2,-h/2),(w/2,h/2),(-w/2,h/2)],y,c,x,z)
 def oval(x,z,w,h,y,c,name='Detail'):
-    return shape(name,[(w*cos(i*pi/24),h*sin(i*pi/24)) for i in range(48)],y,c,x,z)
+    return shape(name,[(w*cos(i*pi/48),h*sin(i*pi/48)) for i in range(96)],y,c,x,z)
 def key(ob,x,z,angle=0,sx=1,sz=1):
     ob.location.x=x
     ob.location.z=z
@@ -68,9 +68,9 @@ if comic_mode:
     import comic
     comic.arena(rect,oval,shape)
     rain=[]
-    sc.cycles.samples=4 if job['height']<=360 else 6
+    sc.cycles.samples=4 if job['height']<=360 else 12
     cam.dof.use_dof=True
-    cam.dof.aperture_fstop=.85
+    cam.dof.aperture_fstop=2.4
 else:
     rect(5,2,80,35,16,'abdede' if park else '1b304e')
     oval(4,4,1,1,12,'ffda84' if park else 'e1eeee')
@@ -197,10 +197,12 @@ if comic_mode:
         rings=[comic.ring('Pulse',mats[c],w) for c,w in [('29d9ff',.012),('e8ffff',.004),('29d9ff',.006)]]
     if camera=='close':
         bubble=comic.balloon(job,oval,shape,mats)
+    if not parts:
+        shoulders=[oval(0,0,.059,.059,-.062-.08*i,gold,'Shoulder') for i in range(2)]
     # Duplicate slightly enlarged silhouettes just behind the articulated pieces.
     outlines=[]
     if not parts:
-        for ob in [coat,hood,head]+[o for g in legs+arms for o in g]:
+        for ob in [coat,hood,head]+shoulders+[o for g in legs+arms for o in g]:
             border=ob.copy()
             border.data=ob.data.copy()
             sc.collection.objects.link(border)
@@ -227,7 +229,7 @@ for f in range(1,sc.frame_end+1):
     lift=0
     if flying:
         travel=ease(t/job['move'])
-        height=ease(t/1.15)
+        height=ease((t-.29)/1.18) if comic_mode else ease(t/1.15)
         lift=height*(1.65+.09*sin(3*t))
         x=min(6,job['move']*2)*travel
         bob=swing=0
@@ -256,6 +258,8 @@ for f in range(1,sc.frame_end+1):
         # Anticipate the lift, then let the knees trail the torso.
         bob-=.07*sin(pi*min(1,t/.52))**2
     hip=.733+bob+lift
+    if comic_mode and not flying and job["action"]!="run":
+        hip+=.037
     for i,(a,b,k,shoe) in enumerate(legs):
         p=(x+(2*i-1)*.045,hip)
         q=(feet[i][0],feet[i][1]+.067)
@@ -282,12 +286,21 @@ for f in range(1,sc.frame_end+1):
         a,b,k,hand=arms[i]
         side=2*i-1
         s=(x+side*(turn*.11+.04),z+.119)
+        if comic_mode and not parts:
+            key(shoulders[i],*s)
         end=(x+side*(.13+.25*swing+.12*turn),z-.34+.055*abs(swing))
         if flying:
             end=(s[0]+side*(.12+.38*height),s[1]-.48+.55*height+.045*sin(3*t))
         elif i:
             end=(end[0]*(1-reach)+(x+.55)*reach,end[1]+reach*.69+.09*turn*sin(t*5))
         j=joint(s,end,.31)
+        if comic_mode:
+            # Keep the elbow on its own side of the torso during a gesture.
+            bend=1 if side>0 else -1
+            if flying:
+                bend=side*(1-.68*height)
+            mid=((s[0]+end[0])/2,(s[1]+end[1])/2)
+            j=tuple(m+bend*(v-m) for m,v in zip(mid,j))
         limb(a,s,j)
         limb(b,j,end)
         key(k,*j)
@@ -300,7 +313,7 @@ for f in range(1,sc.frame_end+1):
     key(rim,x+.016*reach,hz)
     key(head,x,hz,.06*sin(3*t) if flying else 0)
     gaze=ease((dt-.25)/.5)-ease((dt-job['hold']+.14)/.5)
-    blink=max(.055,min(1,abs((t+.6)%3.15-1.575)*10))
+    blink=max(.055,min(1,abs((t+(.14 if comic_mode and camera=='close' else .6))%3.15-1.575)*10))
     for i,(white,pupil,brow) in enumerate(eyes):
         ex=x+.158*(1-turn)+(2*i-1)*(.085+.028*turn)
         key(white,ex,hz+.025,0,1,blink)
@@ -326,18 +339,18 @@ for f in range(1,sc.frame_end+1):
     if comic_mode:
         for ob,border in outlines:
             key(border,ob.location.x,ob.location.z,ob.rotation_euler.y,
-                1.05 if ob==head or ob==coat else 1.16,ob.scale.z*1.044)
+                1.05 if ob==head or ob==coat else 1.16,ob.scale.z*(1.16 if ob in shoulders else 1.044))
         for i,ring in enumerate(rings):
             phase=(t*.79+i*.32)%1
             radius=(.38+.87*phase)*(.39 if effect=='spark' else 1)
             # Contract to zero at the wrap so the ring never jumps across the frame.
             ring.data.bevel_depth=(.011,.005,.008)[i]*sin(pi*phase)**2+.00001
             ring.data.keyframe_insert(data_path='bevel_depth',frame=f)
-            key(ring,x,1.04+lift,0,radius,radius)
+            key(ring,px if effect=="spark" else x,pz if effect=="spark" else 1.04+lift,0,radius,radius)
         if bubble:
             objects,lines=bubble
-            key(co,x+.25,1.45+lift)
-            distance=3.95-.18*ease(t/job['seconds'])
+            key(co,x+.31,1.45+lift)
+            distance=4.16-.16*ease(t/job['seconds'])
             visible=not lines or lines[0][0]<=t<lines[0][1]+.14
             for ob in objects:
                 key(ob,x+.78,1.64+lift,0,int(visible),int(visible))

@@ -121,3 +121,15 @@ Run `bash setup.sh episode pilot stories/afterglow.txt --comic` for an original 
 This optional look replaces both park and pier scenery with a single warm layered arena. It adds camera focus, ink borders on the default character and expanding cyan rings on effect shots. Use one short Max line in a close shot to draw a balloon. Keep it under three lines, at most 14 characters per line when wrapped. Speech timing drives visibility, or the whole shot in silent tests. Custom PNG art should include its own ink. This preset requires more sampling than the basic demo. It does not generate broadcast graphics, other locations or additional cast members.
 
 The Afterglow pilot uses a sunset mesa backdrop, spectators, pennants and timber rails. Check the eye highlights, moving brows, hoodie seams and soles during the walk, the reaction under the speech balloon, then the small dip before takeoff. The cyan rings should expand without obscuring Max. Review at normal speed before approving a longer run. The built-in artwork is procedural. Supply illustrated parts for a custom character.
+
+### Full HD comic review
+
+Run `bash setup.sh episode pilot stories/afterglow.txt --comic --height 1080` with Kokoro configured. Use `--silent-test` for a motion check. The regular Cycles path uses 12 samples above 360p, f/2.4 and CRF 15 for comic scenes. It supports the normal audio and checkpoint pipeline.
+
+For a clean, silent vector proof of the built-in Afterglow artwork, add `--build-only` to the silent command. For each resulting shot, run the following from the repository root with a fresh destination filename. Replace SHOT_FOLDER with the shot directory printed by the build, including its number.
+
+```bash
+blender -b SHOT_FOLDER/shot.blend --python-exit-code 1 -P vector_preview.py -- SHOT_FOLDER/hd.mp4
+```
+
+This optional path needs pycairo and Pillow importable by Blender and FFmpeg on PATH. Tested on Linux with Blender 4.3.2. It reads the keyed meshes and camera directly, rasterizes the flat artwork with antialiasing and applies separate background blur and light halos. It assumes the default comic camera orientation, solid fills, circular pulses and little-endian BGRA. Typography and focus differ from Cycles. Use the regular path for custom textures, general Blender files or narration. No system Python packages are required for the regular renderer beyond the existing audio setup.
