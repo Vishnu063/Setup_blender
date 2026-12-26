@@ -1,0 +1,12 @@
+.*
+!.gitignore
+__pycache__/
+output/
+private/
+*.blend*
+*.onnx
+*.bin
+*.wav
+*.mp4
+*.pem
+*.key
