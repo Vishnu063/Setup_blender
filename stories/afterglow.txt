@@ -1,0 +1,8 @@
+[park walk 4 wide spark]
+Narrator: Every sunset, a blue spark raced you home.
+
+[park idle 3 close pulse]
+Max: It chose me!
+
+[park fly 4 track burst]
+Narrator: Then the light pulled you off the ground.

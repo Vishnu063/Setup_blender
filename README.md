@@ -113,3 +113,9 @@ Append `--drive "/absolute/path/to/existing/mounted/Google Drive/folder"` to mir
 The demo builds original flat meshes with animated transforms, two-link leg motion and perspective parallax. It uses CPU Cycles emission for headless portability. It does not bundle the private V3.1 drawings, a Grease Pencil rig, phoneme recognition, music or sound effects. Live MCP and remote Drive verification are local agent steps. Natural-language interpretation is handled by Antigravity.
 
 Tested in Linux Blender 4.3.2 with FFmpeg using silent mode. The two-shot park test rendered end to end. The 15-second pier file was built and selected 720p frames rendered. Test interactive playback, Apple Silicon, Kokoro and Drive on your own machine before production.
+
+### Comic arena preset
+
+Run `bash setup.sh episode pilot stories/afterglow.txt --comic` for an original 11-second Max example. Add --silent-test when checking drawings without voice models. Keep --comic on subsequent audio and final commands for the same episode.
+
+This optional look replaces both park and pier scenery with a single warm layered arena. It adds camera focus, ink borders on the default character and expanding cyan rings on effect shots. Use one short Max line in a close shot to draw a balloon. Keep it under three lines, at most 14 characters per line when wrapped. Speech timing drives visibility, or the whole shot in silent tests. Custom PNG art should include its own ink. This preset requires more sampling than the basic demo. It does not generate broadcast graphics, other locations or additional cast members.

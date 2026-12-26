@@ -63,33 +63,42 @@ sc.camera=co=bpy.data.objects.new('Camera',cam)
 sc.collection.objects.link(co)
 co.rotation_euler.x=pi/2
 cam.lens=50
-rect(5,2,80,35,16,'abdede' if park else '1b304e')
-oval(4,4,1,1,12,'ffda84' if park else 'e1eeee')
-for i in range(-12,28):
-    h=random.uniform(1.6,4)
-    rect(i,h/2-1,.96,h,8,'75ac9b' if park else '284461')
-    if park:
-        oval(i,1,.98,.8,7,'659988')
-    else:
-        for k in range(4):
-            rect(i-.19,k*.36-.5,.15,.18,7.9,random.choice(['526985','edb869']))
-for i in range(-4,10):
-    a=i*2.6
-    if park:
-        rect(a,1,.17,3,3,'765347')
-        for j in range(3):
-            oval(a+.38*(j-1),2.1+.4*(j%2),.68,.73,2.9-.01*j,['38766a','459377','77af70'][j])
-    else:
-        rect(a,.91,.045,2.4,3,ink)
-        oval(a,2.13,.11,.16,2.9,'ffd890')
-        rect(a,0,2.61,.09,2.8,ink)
-rect(6,-2,55,4.45,1,'b5b97b' if park else '425671')
-for i in range(-20,50):
-    rect(.47*i,-.32,.014,1, .92,'99996a' if park else '344661')
-for i in range(-3,10):
-    rect(i*2,-.63,.09,1,-1.4,'486854' if park else ink)
-rect(6,-.19,45,.055,-1.45,'486854' if park else ink)
-rain=[] if park else [(rect(0,0,.006,.085,-.7,'97cbdf','Rain'),random.uniform(-4,17),random.random()*4) for _ in range(90)]
+comic_mode=job.get('comic',False)
+if comic_mode:
+    import comic
+    comic.arena(rect,oval,shape)
+    rain=[]
+    sc.cycles.samples=6
+    cam.dof.use_dof=True
+    cam.dof.aperture_fstop=.85
+else:
+    rect(5,2,80,35,16,'abdede' if park else '1b304e')
+    oval(4,4,1,1,12,'ffda84' if park else 'e1eeee')
+    for i in range(-12,28):
+        h=random.uniform(1.6,4)
+        rect(i,h/2-1,.96,h,8,'75ac9b' if park else '284461')
+        if park:
+            oval(i,1,.98,.8,7,'659988')
+        else:
+            for k in range(4):
+                rect(i-.19,k*.36-.5,.15,.18,7.9,random.choice(['526985','edb869']))
+    for i in range(-4,10):
+        a=i*2.6
+        if park:
+            rect(a,1,.17,3,3,'765347')
+            for j in range(3):
+                oval(a+.38*(j-1),2.1+.4*(j%2),.68,.73,2.9-.01*j,['38766a','459377','77af70'][j])
+        else:
+            rect(a,.91,.045,2.4,3,ink)
+            oval(a,2.13,.11,.16,2.9,'ffd890')
+            rect(a,0,2.61,.09,2.8,ink)
+    rect(6,-2,55,4.45,1,'b5b97b' if park else '425671')
+    for i in range(-20,50):
+        rect(.47*i,-.32,.014,1, .92,'99996a' if park else '344661')
+    for i in range(-3,10):
+        rect(i*2,-.63,.09,1,-1.4,'486854' if park else ink)
+    rect(6,-.19,45,.055,-1.45,'486854' if park else ink)
+    rain=[] if park else [(rect(0,0,.006,.085,-.7,'97cbdf','Rain'),random.uniform(-4,17),random.random()*4) for _ in range(90)]
 shadow=oval(0,0,.42,.044,.1,'75865c' if park else '29394e','Shadow')
 legs=[]
 arms=[]
@@ -181,6 +190,23 @@ if effect!='none':
         sparks.append(oval(0,0,.012,.026,.18,'74edff' if i%3 else 'f7fffc','Mote'))
     core=oval(0,0,.039,.039,-.25,'e8ffff','Light')
     halo=oval(0,0,.062,.062,-.24,'29d9ff','Corona')
+rings=[]
+bubble=None
+if comic_mode:
+    if effect!='none':
+        rings=[comic.ring('Pulse',mats[c],w) for c,w in [('29d9ff',.012),('e8ffff',.004),('29d9ff',.006)]]
+    if camera=='close':
+        bubble=comic.balloon(job,oval,shape,mats)
+    # Duplicate slightly enlarged silhouettes just behind the articulated pieces.
+    outlines=[]
+    if not parts:
+        for ob in [coat,hood,head]+[o for g in legs+arms for o in g]:
+            border=ob.copy()
+            border.data=ob.data.copy()
+            sc.collection.objects.link(border)
+            border.data.materials[0]=mats[ink]
+            border.location.y+=.007
+            outlines.append((ob,border))
 peak=0
 for f in range(1,sc.frame_end+1):
     t=(f-1)/24
@@ -267,6 +293,28 @@ for f in range(1,sc.frame_end+1):
     elif camera=='track':
         distance=5.82+.5*ease(t/job['seconds'])
         key(co,x+.42,.98+lift)
+    if comic_mode:
+        for ob,border in outlines:
+            key(border,ob.location.x,ob.location.z,ob.rotation_euler.y,
+                1.05 if ob==head or ob==coat else 1.16,ob.scale.z*1.044)
+        for i,ring in enumerate(rings):
+            phase=(t*.79+i*.32)%1
+            radius=(.38+.87*phase)*(.39 if effect=='spark' else 1)
+            key(ring,x,1.04+lift,0,radius,radius)
+        if bubble:
+            objects,lines=bubble
+            key(co,x+.25,1.45+lift)
+            distance=3.95-.18*ease(t/job['seconds'])
+            visible=not lines or lines[0][0]<=t<lines[0][1]+.14
+            for ob in objects:
+                key(ob,x+.78,1.64+lift,0,int(visible),int(visible))
+            if rings:
+                for mote in sparks:
+                    key(mote,x,0,0,0,0)
+                key(core,x+.51,1.09+lift)
+                key(halo,x+.51,1.09+lift)
+        cam.dof.focus_distance=distance-.19
+        cam.dof.keyframe_insert(data_path='focus_distance',frame=f)
     co.location.y=-distance
     co.keyframe_insert(data_path='location',frame=f)
     for o,rx,rz in rain:

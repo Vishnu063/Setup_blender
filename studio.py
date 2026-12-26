@@ -105,6 +105,7 @@ def main():
     parser.add_argument('--plan',action='store_true')
     parser.add_argument('--audio-only',action='store_true')
     parser.add_argument('--first',type=int,help='Preview just the first N shots')
+    parser.add_argument('--comic',action='store_true',help='Warm arena and cyan rings')
     args=parser.parse_args()
     text=args.story.read_text(encoding='utf-8-sig')
     jobs=parse(text,args.narrator,args.actor) if args.story.suffix.lower()=='.txt' else json.loads(text)
@@ -120,6 +121,7 @@ def main():
     place=None
     for job in jobs:
         job['art']=parts
+        job['comic']=args.comic
         if job['location']!=place:
             origin=0
         place=job['location']
@@ -140,7 +142,7 @@ def main():
         print(json.dumps(jobs,indent=2))
         print(len(jobs),'shots,',sum(j['seconds'] for j in jobs),'seconds')
         return
-    fingerprint=[json.dumps(jobs,sort_keys=True),*[digest(Path(p)) for p in parts.values()],digest(args.story),args.silent_test,args.height,BLENDER]+[digest(BASE/f) for f in ('studio.py','scene.py','motion.py','screenplay.py')]
+    fingerprint=[json.dumps(jobs,sort_keys=True),*[digest(Path(p)) for p in parts.values()],digest(args.story),args.silent_test,args.height,BLENDER]+[digest(BASE/f) for f in ('studio.py','scene.py','motion.py','screenplay.py','comic.py')]
     if not args.silent_test:
         fingerprint.extend(digest(model_path(m)) for m in ('kokoro-v1.0.onnx','voices-v1.0.bin'))
     out=BASE/'output'/hashlib.sha256(str(fingerprint).encode()).hexdigest()[:12]
