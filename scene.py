@@ -110,15 +110,86 @@ drop=oval(0,0,.038,.059,-.25,'67ebff','Frozen drop')
 def limb(o,a,b):
     dx,dz=b[0]-a[0],b[1]-a[1]
     key(o,(a[0]+b[0])/2,(a[1]+b[1])/2,math.atan2(dx,dz),1,math.hypot(dx,dz))
+def paint(ob,part):
+    """Bind a packed, UV-mapped drawing to its animated body part."""
+    image=bpy.data.images.load(job['art'][part],check_existing=True)
+    if not image.packed_file:
+        image.pack()
+    mat=bpy.data.materials.new('Drawing '+part)
+    mat.use_nodes=True
+    nodes=mat.node_tree.nodes
+    link=mat.node_tree.links.new
+    tex=nodes.new('ShaderNodeTexImage')
+    tex.image=image
+    shade=nodes.new('ShaderNodeEmission')
+    transparent=nodes.new('ShaderNodeBsdfTransparent')
+    mix=nodes.new('ShaderNodeMixShader')
+    link(tex.outputs['Color'],shade.inputs[0])
+    link(tex.outputs['Alpha'],mix.inputs[0])
+    link(transparent.outputs[0],mix.inputs[1])
+    link(shade.outputs[0],mix.inputs[2])
+    link(mix.outputs[0],nodes.get('Material Output').inputs[0])
+    mesh=ob.data
+    x=max(abs(v.co.x) for v in mesh.vertices)
+    z=max(abs(v.co.z) for v in mesh.vertices)
+    if part=='head':
+        x=z*image.size[0]/image.size[1]
+    mesh.clear_geometry()
+    mesh.from_pydata([(-x,0,-z),(x,0,-z),(x,0,z),(-x,0,z)],[],[(0,1,2,3)])
+    mesh.update()
+    uv=mesh.uv_layers.new()
+    for loop,coord in zip(uv.data,[(0,0),(1,0),(1,1),(0,1)]):
+        loop.uv=coord
+    mesh.materials.clear()
+    mesh.materials.append(mat)
+
+def hide(ob):
+    ob.hide_render=True
+    ob.hide_viewport=True
+
+parts=job.get('art',{})
+if 'background' in parts:
+    plate=rect(3,2,22,12.375,6,'ffffff','Painted backdrop')
+    paint(plate,'background')
+if 'head' in parts:
+    paint(head,'head')
+    hide(rim)
+    for group in eyes:
+        for item in group:
+            hide(item)
+    if 'mouth' not in parts:
+        hide(mouth)
+if 'mouth' in parts:
+    paint(mouth,'mouth')
+if 'coat' in parts:
+    paint(coat,'coat')
+    for item in [hood,pocket,*cords]:
+        hide(item)
+for group in legs+arms:
+    for ob in group:
+        part=ob.name.split('.')[0].lower()
+        if part in parts:
+            paint(ob,part)
+flying=job['action']=='fly'
 peak=0
 for f in range(1,sc.frame_end+1):
     t=(f-1)/24
     x,feet,bob,swing=gait(t,job['move'],job['action'])
+    lift=0
+    if flying:
+        travel=ease(t/job['move'])
+        height=ease(t/1.15)
+        lift=height*(1.65+.09*sin(3*t))
+        x=min(6,job['move']*2)*travel
+        bob=swing=0
+        feet=[(x+side*.13-height*(.24+side*.06),lift+height*(.09+.05*side*sin(4*t))) for side in (-1,1)]
     dt=t-job['move']
     turn=ease((dt-.4)/.65)-ease((dt-job['hold'])/.65)
     reach=ease((dt-job['hold'])/.85)
-    key(shadow,x,0)
-    hip=.733+bob
+    if not job.get('drop',job['location']=='pier'):
+        reach=0
+    key(shadow,x,0,0,1/(1+lift),1)
+    hip=.733+bob+lift
     for i,(a,b,k,shoe) in enumerate(legs):
         p=(x+(2*i-1)*.045,hip)
         q=(feet[i][0],feet[i][1]+.067)
@@ -138,7 +209,9 @@ for f in range(1,sc.frame_end+1):
         side=2*i-1
         s=(x+side*(turn*.11+.04),z+.119)
         end=(x+side*(.13+.25*swing+.12*turn),z-.34+.055*abs(swing))
-        if i:
+        if flying:
+            end=(s[0]+side*(.12+.38*height),s[1]-.48+.55*height+.045*sin(3*t))
+        elif i:
             end=(end[0]*(1-reach)+(x+.55)*reach,end[1]+reach*.69+.09*turn*sin(t*5))
         j=joint(s,end,.31)
         limb(a,s,j)
@@ -147,7 +220,7 @@ for f in range(1,sc.frame_end+1):
         key(hand,*end)
     hz=z+.52
     key(rim,x+.016*reach,hz)
-    key(head,x,hz)
+    key(head,x,hz,.06*sin(3*t) if flying else 0)
     gaze=ease((dt-.25)/.5)-ease((dt-job['hold']+.14)/.5)
     blink=max(.055,min(1,abs((t+.6)%3.15-1.575)*10))
     for i,(white,pupil,brow) in enumerate(eyes):
@@ -158,8 +231,8 @@ for f in range(1,sc.frame_end+1):
     v=job['mouth'][f-1]
     key(mouth,x+.16*(1-turn),hz-.139,0,1-.28*v,1+2.55*v)
     key(drop,x+.62,z+.44,0,reach,reach)
-    push=ease((dt-.2)/2)
-    key(co,x+.34-.21*push,.89+.36*push)
+    push=0 if flying else ease((dt-.2)/2)
+    key(co,x+.34-.21*push,.89+.36*push+lift*1.04)
     co.location.y=-5.6+1.55*push
     co.keyframe_insert(data_path='location',frame=f)
     for o,rx,rz in rain:

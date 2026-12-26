@@ -2,6 +2,7 @@
 import argparse, json, shutil, subprocess, os, wave, struct, math, hashlib
 from pathlib import Path
 from functools import lru_cache
+from screenplay import parse, artwork, subtitles
 
 BASE=Path(__file__).resolve().parent
 OLD=Path.home()/'.gemini/antigravity/scratch/WhatIf_SuperSpeed'
@@ -26,26 +27,31 @@ def voice():
 
 def validate(job):
     assert job['location'] in ('park','pier')
-    assert job['action'] in ('idle','walk','run')
+    assert job['action'] in ('idle','walk','run','fly')
     assert type(job['seconds']) is int and 1<=job['seconds']<=60
     assert 0<=job['move']<=job['seconds']
     assert (job['move']==0)==(job['action']=='idle')
     for start,speaker,line in job['speech']:
-        assert 0<=start<job['seconds'] and speaker and line.strip()
+        assert (start is None or 0<=start<job['seconds']) and speaker and line.strip()
 
 def sound(job,d,silent):
     samples=bytearray(RATE*2*job['seconds'])
     mouth=[0.]*(job['seconds']*24)
     end=0
+    job["cues"]=[]
     if not silent:
         for n,(start,speaker,line) in enumerate(job['speech']):
             a,rate=voice().create(line,voice=speaker,speed=1.,lang='en-us')
             assert rate==RATE
             raw=(a.clip(-1,1)*30000).astype('<i2').tobytes()
+            if start is None:
+                start=end/(2*RATE)+.16
+                job['speech'][n][0]=start
             pos=round(start*RATE)*2
             if pos<end or pos+len(raw)>len(samples):
                 raise ValueError(f'Overlapping or too long dialogue in {d}, line {n+1}')
             end=pos+len(raw)
+            job['cues'].append([start,end/(2*RATE),line])
             samples[pos:end]=raw
             if speaker==job.get('character_voice','am_fenrir'):
                 for k in range(pos//2000,(end+1999)//2000):
@@ -92,17 +98,56 @@ def main():
     parser.add_argument('--build-only',action='store_true')
     parser.add_argument('--open',action='store_true')
     parser.add_argument('--drive',type=Path)
+    parser.add_argument('--art',type=Path)
+    parser.add_argument('--narrator',default='am_michael')
+    parser.add_argument('--actor',default='am_fenrir')
+    parser.add_argument('--seconds',type=int,help='Require exact total duration')
+    parser.add_argument('--plan',action='store_true')
+    parser.add_argument('--audio-only',action='store_true')
+    parser.add_argument('--first',type=int,help='Preview just the first N shots')
     args=parser.parse_args()
-    jobs=json.loads(args.story.read_text())
+    text=args.story.read_text(encoding='utf-8-sig')
+    jobs=parse(text,args.narrator,args.actor) if args.story.suffix.lower()=='.txt' else json.loads(text)
+    total=sum(j['seconds'] for j in jobs)
+    if args.seconds is not None and total!=args.seconds:
+        parser.error(f'Script totals {total}s, expected {args.seconds}s. Adjust shot headers.')
+    if args.first is not None:
+        if args.first<1:
+            parser.error('--first must be positive')
+        jobs=jobs[:args.first]
+    parts=artwork(args.art)
+    for job in jobs:
+        job['art']=parts
     assert jobs
     for j in jobs:
         validate(j)
-    fingerprint=[digest(args.story),args.silent_test,args.height,BLENDER]+[digest(BASE/f) for f in ('studio.py','scene.py','motion.py')]
+    if args.plan:
+        print(json.dumps(jobs,indent=2))
+        print(len(jobs),'shots,',sum(j['seconds'] for j in jobs),'seconds')
+        return
+    fingerprint=[json.dumps(jobs,sort_keys=True),*[digest(Path(p)) for p in parts.values()],digest(args.story),args.silent_test,args.height,BLENDER]+[digest(BASE/f) for f in ('studio.py','scene.py','motion.py','screenplay.py')]
     if not args.silent_test:
         fingerprint.extend(digest(model_path(m)) for m in ('kokoro-v1.0.onnx','voices-v1.0.bin'))
     out=BASE/'output'/hashlib.sha256(str(fingerprint).encode()).hexdigest()[:12]
     out.mkdir(exist_ok=True,parents=True)
     print('Output',out,flush=True)
+    # Validate the whole soundtrack before starting any expensive render.
+    for i,j in enumerate(jobs,1):
+        d=out/f'{i:03d}'
+        d.mkdir(exist_ok=True)
+        metadata=d/'job.json'
+        if metadata.exists() and (d/'speech.wav').exists():
+            jobs[i-1]=json.loads(metadata.read_text())
+            continue
+        j.update(height=args.height,hold=j.get('hold',max(1,j['seconds']-j['move']-2.5)))
+        sound(j,d,args.silent_test)
+        temp=d/'job.tmp'
+        temp.write_text(json.dumps(j))
+        temp.replace(metadata)
+    captions=out/'dialogue.srt'
+    captions.write_text(subtitles(jobs))
+    if args.audio_only:
+        return
     clips=[]
     for i,j in enumerate(jobs,1):
         d=out/f'{i:03d}'
@@ -110,8 +155,6 @@ def main():
         j.update(height=args.height,hold=j.get('hold',max(1,j['seconds']-j['move']-2.5)))
         blend=d/'shot.blend'
         if not (d/'built').exists():
-            sound(j,d,args.silent_test)
-            (d/'job.json').write_text(json.dumps(j))
             run(BLENDER,'-b','--factory-startup','--python-exit-code','1','-P',BASE/'scene.py','--',d)
             if not blend.exists():
                 raise RuntimeError('Missing Blender output')
@@ -145,6 +188,6 @@ def main():
     (out/'report.json').write_text(json.dumps(report,indent=2))
     print('Verified',final)
     if args.drive:
-        upload(args.drive,[final,out/'report.json'])
+        upload(args.drive,[final,out/'report.json']+([captions] if captions.stat().st_size else []))
 if __name__=='__main__':
     main()

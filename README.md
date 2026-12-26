@@ -1,5 +1,33 @@
 # Setup Blender
 
+## Your own script and drawings
+
+Open this branch in Antigravity. Keep scripts and artwork under the Git-ignored private/ folder. Copy [flying.txt](stories/flying.txt) to private/story.txt to try it. The example is 20 seconds. Replace it with your own script.
+
+Use one blank line between shots. Each block defaults to ten seconds of narration in a park. Optional first line [location action seconds] selects park or pier, idle/walk/run/fly and 1–60 seconds. Use Narrator: or Max: or Actor: on separate lines. Max and Actor both use the visible character voice. Other lines are read literally, including stage directions. Keep nonspoken notes outside the script. This is a deterministic format. Ask Antigravity to format your unstructured script first.
+
+```bash
+bash setup.sh render private/story.txt --plan
+bash setup.sh render private/story.txt --first 1 --height 720
+bash setup.sh render private/story.txt --seconds 600 --height 1080 --audio-only
+bash setup.sh render private/story.txt --seconds 600 --height 1080 --drive "/absolute/path/to/mounted/Drive/folder"
+```
+
+The last two examples expect 600 seconds, for example 60 ten-second blocks. The duration check rejects mismatches. No speech is silently truncated. Review the first shot before rendering the full movie. The audio pass writes one speech.wav per shot and dialogue.srt for the project. Timings follow each Kokoro clip, including a 160 ms lead or gap. Shorten or redistribute lines if speech overruns. Use identical options for the final render to reuse audio. Optional voice flags are --actor am_fenrir and --narrator am_michael. Existing JSON input keeps its own timings and voices.
+
+**Optional drawings.** Add --art private/art to each command to use your transparent, tightly cropped PNG parts. Without this flag you get the built-in Max. Use any subset of these names.
+
+| File | Preparation |
+| --- | --- |
+| head.png | Square head with eyes drawn in. The face is fixed. Leave the mouth blank if supplying mouth.png. |
+| mouth.png | Wide mouth drawing, about 3:1. Opens with the actor's voice. |
+| coat.png | Torso including hoodie details, about 4:5. |
+| thigh.png, shin.png, sleeve.png | Vertical limb pieces about 1:3, shared by both sides. Match colors at the joints. |
+| shoe.png, hand.png | Right-facing shoe about 2:1 and square hand. |
+| background.png | 16:9 distant plate, behind the existing foreground. |
+
+Each piece follows the existing articulated rig and is packed in the saved Blender file. This does not infer joints from a single full-body image. Mouth motion is amplitude based. Long sequences still need art direction and additional poses. Keep edited originals privately. The Drive flag copies the film, report and any subtitles to an existing mounted directory. Check remote sync before deleting anything locally.
+
 A standalone Blender 2.5D starter for Antigravity on Apple Silicon. Turn a small JSON storyboard into editable Blender scenes and a 16:9 video with local Kokoro speech. No other Git project is required.
 
 **Start here.** Open this folder in a local Antigravity workspace and say “Read ANTIGRAVITY.md and run the Blender setup.” [Local agent instructions](ANTIGRAVITY.md) include a safe live preview and the handoff for existing V3.1 art.
@@ -47,7 +75,7 @@ Copy [pier.json](stories/pier.json) or [park.json](stories/park.json). Each arra
 ]
 ```
 
-- location accepts park or pier. Set seconds to 1–60 whole seconds. Set action to walk, run or idle. Use move for movement duration in seconds, zero for idle. Start with short moves under six seconds so the actor stays inside the illustrated set.
+- location accepts park or pier. Set seconds to 1–60 whole seconds. Set action to walk, run, fly or idle. Use move for movement duration in seconds, zero for idle. Start with short moves under six seconds so the actor stays inside the illustrated set.
 - Speech entries specify the start second, Kokoro voice and line. Use an empty array for no dialogue. Overlapping lines or speech exceeding the shot fail. Max uses am_fenrir by default. Set character_voice to change which speaker animates the mouth. Other voices are off-screen. The mouth opens with sound energy. This is approximate.
 - The camera follows movement and pushes closer after the stop. The optional hold sets seconds after the stop before reaching for the drop. The examples demonstrate a limited set of gestures. Check the generated action against each story.
 - Render with `bash setup.sh render stories/my_story.json`. Default 720p at 24 fps. 60 shots of 10 seconds each give 14,400 frames. Review short shots before a long render. Allow room for PNGs.
