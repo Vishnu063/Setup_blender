@@ -30,6 +30,40 @@
         "checkpoint_per_shot": true
       },
       "master": "private/characters/Master-Character.blend"
+    },
+    "fantasy": {
+      "skill": ".agents/skills/roblox-fantasy-story-blender/SKILL.md",
+      "character_policy": "original_fantasy_r6_cast",
+      "renderer": "BLENDER_EEVEE",
+      "final": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 30
+      },
+      "preview": {
+        "width": 1280,
+        "height": 720,
+        "fps": 30
+      },
+      "pilot_seconds": 20,
+      "audio": {
+        "engine": "kokoro-onnx",
+        "sample_rate": 48000,
+        "channels": 2
+      },
+      "m1_8gb": {
+        "workers": 1,
+        "preview_samples": 12,
+        "final_samples": 32,
+        "crowd_instances": true,
+        "cloth": "bone_driven",
+        "checkpoint_per_shot": true
+      },
+      "master": "private/characters/fantasy/Fantasy-Hero.blend",
+      "allowed_final_fps": [
+        30,
+        60
+      ]
     }
   }
 }
