@@ -9,12 +9,11 @@ class AuraIntegrationTests(unittest.TestCase):
     def test_profiles(self):
         profiles = p.load_profiles()
         self.assertEqual(profiles["aura"]["final"]["fps"] * 600, 36000)
-        self.assertEqual(profiles["leo"]["final"]["fps"] * 600, 18000)
-        self.assertEqual(profiles["leo"]["rig"], "LEO_RIG")
+        self.assertEqual(set(profiles), {"aura"})
 
     def test_master_integrity(self):
         with tempfile.TemporaryDirectory() as d:
-            path = Path(d) / "Leo.blend"
+            path = Path(d) / "Master-Character.blend"
             path.write_bytes(b"master")
             sha = p.fingerprint(path)
             self.assertTrue(p.verify_master(path, sha))
@@ -26,9 +25,9 @@ class AuraIntegrationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             path = Path(d) / "private" / "lessons.jsonl"
             for i in range(2):
-                p.record_lesson(path, "leo", "defect", "fix", f"evidence {i}", "reviewed")
+                p.record_lesson(path, "aura", "defect", "fix", f"evidence {i}", "reviewed")
             self.assertEqual(len(path.read_text().splitlines()), 2)
-            self.assertEqual(json.loads(path.read_text().splitlines()[0])["profile"], "leo")
+            self.assertEqual(json.loads(path.read_text().splitlines()[0])["profile"], "aura")
             with self.assertRaises(ValueError):
                 p.record_lesson(path, "aura", "defect", "", "evidence", "result")
 
