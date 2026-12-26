@@ -20,14 +20,14 @@ def load_profiles(root=ROOT):
     if data["schema_version"] != 1:
         raise ValueError("Unsupported profiles schema")
     profiles = data["profiles"]
-    if set(profiles) != {"aura", "leo"}:
-        raise ValueError("Expected aura and leo profiles")
+    if set(profiles) != {"aura"}:
+        raise ValueError("Expected aura profile")
     for name, p in profiles.items():
         if p["pilot_seconds"] != 20 or p["m1_8gb"]["workers"] != 1:
             raise ValueError("Pilot and worker constraints violated")
         for phase, width, height, fps in [
             ("preview", 1280, 720, 30),
-            ("final", 1920, 1080, 60 if name == "aura" else 30)
+            ("final", 1920, 1080, 60)
         ]:
             if p[phase] != dict(width=width, height=height, fps=fps):
                 raise ValueError(f"Invalid {name} {phase} resolution or FPS")
@@ -45,8 +45,6 @@ def load_profiles(root=ROOT):
             raise ValueError("Skill name and folder mismatch")
         if not all(f"## {i}." in parts[2] for i in range(1, 7)):
             raise ValueError("Skill sections missing")
-    if profiles["leo"]["character_policy"] != "preserve_approved_leo":
-        raise ValueError("Leo must remain preserved")
     if profiles["aura"]["character_policy"] != "original_aura_cast":
         raise ValueError("Aura must use original assets")
     for f in ("AGENTS.md", "AURA_INTEGRATION.md", ".agents/workflows/what-if-aura.md"):
@@ -90,7 +88,7 @@ def check_probe(data, settings, audio, seconds):
 
 def record_lesson(path, profile, defect, fix, evidence, result):
     fields = dict(profile=profile, defect=defect, fix=fix, evidence=evidence, result=result)
-    if profile not in {"leo", "aura"} or any(not s.strip() for s in fields.values()):
+    if profile not in {"aura"} or any(not s.strip() for s in fields.values()):
         raise ValueError("Lesson requires profile, defect, fix, evidence and result")
     fields["utc"] = dt.datetime.now(dt.timezone.utc).isoformat()
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -109,8 +107,8 @@ def doctor(profile, p, master=None):
         "ffmpeg": shutil.which("ffmpeg"), "ffprobe": shutil.which("ffprobe"),
         "kokoro_in_current_python": importlib.util.find_spec("kokoro_onnx") is not None,
         "free_disk_gib": round(shutil.disk_usage(ROOT).free / 2**30, 2),
-        "master_exists": path.is_file() if profile == "leo" else None,
-        "master_path": str(path) if profile == "leo" else None,
+        "master_exists": path.is_file(),
+        "master_path": str(path),
         "mcp": "not checked; require live add-on handshake",
         "drive": "not checked; require authorized destination and remote verification",
     }
@@ -119,11 +117,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("validate")
-    d = sub.add_parser("doctor"); d.add_argument("profile", choices=["aura","leo"]); d.add_argument("--master")
+    d = sub.add_parser("doctor"); d.add_argument("profile", choices=["aura"]); d.add_argument("--master")
     f = sub.add_parser("fingerprint"); f.add_argument("path")
     m = sub.add_parser("verify-master"); m.add_argument("path"); m.add_argument("sha256")
-    v = sub.add_parser("check-video"); v.add_argument("profile", choices=["aura","leo"]); v.add_argument("phase", choices=["preview","final"]); v.add_argument("path"); v.add_argument("seconds", type=Fraction)
-    l = sub.add_parser("lesson"); l.add_argument("profile", choices=["aura","leo"])
+    v = sub.add_parser("check-video"); v.add_argument("profile", choices=["aura"]); v.add_argument("phase", choices=["preview","final"]); v.add_argument("path"); v.add_argument("seconds", type=Fraction)
+    l = sub.add_parser("lesson"); l.add_argument("profile", choices=["aura"])
     for key in ("defect","fix","evidence","result"): l.add_argument(key)
     args = parser.parse_args()
     try:
