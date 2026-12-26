@@ -10,3 +10,16 @@ private/
 *.mp4
 *.pem
 *.key
+
+# Track the public Antigravity workflow and skill (not private dotfiles).
+!.agents/
+.agents/*
+!.agents/skills/
+.agents/skills/*
+!.agents/skills/what-if-aura-blender/
+.agents/skills/what-if-aura-blender/*
+!.agents/skills/what-if-aura-blender/SKILL.md
+!.agents/workflows/
+.agents/workflows/*
+!.agents/workflows/what-if-aura.md
+
