@@ -23,3 +23,9 @@ private/
 .agents/workflows/*
 !.agents/workflows/what-if-aura.md
 
+
+
+!.agents/skills/roblox-fantasy-story-blender/
+.agents/skills/roblox-fantasy-story-blender/*
+!.agents/skills/roblox-fantasy-story-blender/SKILL.md
+!.agents/workflows/roblox-fantasy.md
