@@ -4,31 +4,54 @@ import math
 import textwrap
 
 def arena(rect, oval, shape):
-    rect(6,3,72,24,14,'73869a')
-    for i in range(-6,15):
-        oval(i*2,3.9+.35*math.sin(i),2,1.0,11,'9ba6ad')
-    for i in range(-3,10):
-        x=i*2.8
-        rect(x,1.2,2.76,4,8,'884539')
-        shape('Roof',[(x-1.52,3),(x,4.05),(x+1.52,3)],7.95,'502f33')
-        rect(x,2.42,.9,.73,7.8,'e8c595')
-        rect(x,2.42,.69,.55,7.7,'4f4246')
-        rect(x,2.42,.046,.6,7.6,'e8c595')
-        rect(x,1.4,.1,3.3,4,'493035')
-        shape('Pennant',[(x,2.96),(x+.66,2.96),(x+.66,2.03),(x+.33,2.24),(x,2.03)],3.9,'172e49')
-        shape('Emblem',[(x+.33,2.84),(x+.49,2.6),(x+.33,2.36),(x+.17,2.6)],3.8,'fcc566')
-    for i in range(7):
-        rect(6,i*.26,52,.255,3+i*.3,['784435','ab6944'][i%2])
+    import random
+    rng=random.Random(56)
+    # Sunset bands and layered mesas, all behind the custom backdrop slot.
+    rect(6,4,76,36,16,'53557b')
+    for i,color in enumerate(['716182','986580','c87679','ea8a73','ffa46f','ffbf78','ffcf85']):
+        rect(6,6.7-i*.89,74,1,15-i*.018,color)
+    oval(5.8,4.32,1.74,1.74,13.2,'fff1b8','Setting sun')
+    for i in range(18):
+        oval(rng.uniform(-6,19),rng.uniform(3,7),rng.uniform(.65,2),.058,
+             12+i*.01,'ffbf90','Cloud ribbon')
+    for layer,color in enumerate(['c17671','8b5266','643d53']):
+        pts=[(-20,-4)]
+        for i in range(-8,15):
+            x=i*2.4
+            z=3.0-.46*layer+rng.uniform(-.6,1)
+            pts.extend([(x,z-1.1),(x+.46,z),(x+.63,z+.37),(x+1.5,z+.35),(x+1.76,z-.35)])
+        shape('Mesa',pts+[(38,-4)],11-layer,color)
+    for i in range(-2,7):
+        x=i*3.6
+        rect(x,1,.14,4.6,5,'402e44')
+        rect(x-.046,1,.024,4.6,4.98,'ef9c63')
+        shape('Pennant',[(x,3.23),(x+.64,3.23),(x+.64,2.18),(x+.32,2.41),(x,2.18)],4.9,'172e49')
+        shape('Emblem',[(x+.32,3.1),(x+.5,2.84),(x+.32,2.56),(x+.14,2.84)],4.8,'ffc269')
+        for j in range(7):
+            a=x+.68+j*.413
+            h=3.2-.18*math.sin(j*.45)
+            shape('Bunting',[(a,h),(a+.39,h),(a+.195,h-.26)],4.75,
+                  ['bf4544','fff0bc','30526a'][j%3])
+    for i in range(5):
+        h=i*.215+.32
+        rect(6,h,52,.215,3+i*.24,['784435','ab6944'][i%2])
+        rect(6,h+.09,52,.03,2.99+i*.24,'efab6a')
+    for i in range(60):
+        a=rng.uniform(-3,17)
+        h=rng.choice([.68,.91,1.12,1.33])
+        oval(a,h,.1,.14,2.51+i*.0001,rng.choice(['442e46','364159','75384b']),'Crowd')
     for i in range(-5,23):
-        rect(i,.2,.095,1.68,2.1,'61372c')
+        rect(i,.2,.095,1.65,2.1,'61372c')
     for z in (.32,.83):
-        rect(6,z,48,.135,2,'e7ab68')
-    rect(6,-2,50,4.35,1,'d89d61')
-    for i in range(-10,70):
-        rect(i*.3,-.03-.17*(i%4),.22,.026,.99,'b47a4d')
-    rect(6,-.33,54,.16,-1.35,'462c30')
+        rect(6,z,48,.135,2,'743b36')
+        rect(6,z+.047,48,.036,1.99,'ffc079')
+    rect(6,-2,50,4.35,1,'e4a466')
+    for i in range(95):
+        oval(rng.uniform(-3,17),rng.uniform(-.58,.135),rng.uniform(.012,.15),.012,
+             .92+i*.0001,rng.choice(['bf7353','f8c482','da9057']),'Sand')
+    rect(6,-.39,54,.16,-1.35,'462c30')
     for i in range(-4,20):
-        rect(i*1.55,-.49,.19,.8,-1.4,'402832')
+        rect(i*1.55,-.49,.19,.72,-1.4,'402832')
 
 def ring(name,color,width):
     data=bpy.data.curves.new(name,'CURVE')

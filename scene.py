@@ -68,7 +68,7 @@ if comic_mode:
     import comic
     comic.arena(rect,oval,shape)
     rain=[]
-    sc.cycles.samples=6
+    sc.cycles.samples=4 if job['height']<=360 else 6
     cam.dof.use_dof=True
     cam.dof.aperture_fstop=.85
 else:
@@ -99,7 +99,7 @@ else:
         rect(i*2,-.63,.09,1,-1.4,'486854' if park else ink)
     rect(6,-.19,45,.055,-1.45,'486854' if park else ink)
     rain=[] if park else [(rect(0,0,.006,.085,-.7,'97cbdf','Rain'),random.uniform(-4,17),random.random()*4) for _ in range(90)]
-shadow=oval(0,0,.42,.044,.1,'75865c' if park else '29394e','Shadow')
+shadow=oval(0,0,.42,.044,.1,'aa5d44' if comic_mode else ('75865c' if park else '29394e'),'Shadow')
 legs=[]
 arms=[]
 for i in range(2):
@@ -207,6 +207,19 @@ if comic_mode:
             border.data.materials[0]=mats[ink]
             border.location.y+=.007
             outlines.append((ob,border))
+    if 'head' not in parts:
+        # Crescent highlights follow the head and the gaze independently.
+        glints=[oval(0,0,.011,.014,-.226,'ffffff','Catchlight') for _ in eyes]
+        arc=[i*.039-.9 for i in range(48)]
+        edge=shape('Cool rim',[(.355*cos(a),.355*sin(a)) for a in arc]+
+                   [((.355-.018*sin(i*pi/47))*cos(a),(.355-.018*sin(i*pi/47))*sin(a))
+                    for i,a in reversed(list(enumerate(arc)))],-.205,'63eafd')
+        shine=oval(0,0,.103,.019,-.202,'2c3046','Silk')
+    if 'coat' not in parts:
+        seam=shape('Fold',[(-.2,.06),(-.135,-.167),(-.088,-.14),(-.14,-.25),(.21,-.25),(.212,-.29),(-.214,-.29)],-.1,'c57220')
+        welt=rect(0,0,.406,.036,-.106,'ec8c23','Ribbing')
+        tips=[oval(0,0,.012,.017,-.126,'ffffff','Cord tip') for _ in cords]
+    soles=[oval(0,0,.121,.013,-.078,'fff1cc','Sole') for _ in legs]
 peak=0
 for f in range(1,sc.frame_end+1):
     t=(f-1)/24
@@ -239,6 +252,9 @@ for f in range(1,sc.frame_end+1):
             size=.35+.62*power
             key(mote,px+r*cos(angle),pz+r*sin(angle),angle,size,size)
     key(shadow,x,0,0,1/(1+lift),1)
+    if comic_mode and flying:
+        # Anticipate the lift, then let the knees trail the torso.
+        bob-=.07*sin(pi*min(1,t/.52))**2
     hip=.733+bob+lift
     for i,(a,b,k,shoe) in enumerate(legs):
         p=(x+(2*i-1)*.045,hip)
@@ -249,12 +265,20 @@ for f in range(1,sc.frame_end+1):
         limb(b,j,q)
         key(k,*j)
         key(shoe,q[0]+.038,q[1]-.005)
+        if comic_mode and 'shoe' not in parts:
+            key(soles[i],q[0]+.038,q[1]-.052)
     z=hip+.225+.008*sin(4*t)
     key(coat,x,z)
     key(hood,x-.045,z+.162)
+    if comic_mode and 'coat' not in parts:
+        key(seam,x,z)
+        key(welt,x,z-.269)
     key(pocket,x+.04*(1-turn),z-.17)
     for i,cord in enumerate(cords):
         key(cord,x+.07*(1-turn)+.067*(2*i-1),z+.07,.13*sin(t*10+i))
+        if comic_mode and 'coat' not in parts:
+            theta=cord.rotation_euler.y
+            key(tips[i],cord.location.x-.068*sin(theta),cord.location.z-.068*cos(theta))
         a,b,k,hand=arms[i]
         side=2*i-1
         s=(x+side*(turn*.11+.04),z+.119)
@@ -268,7 +292,11 @@ for f in range(1,sc.frame_end+1):
         limb(b,j,end)
         key(k,*j)
         key(hand,*end)
-    hz=z+.52
+    reaction=math.sin(math.pi*min(1,t/1.1)) if comic_mode and camera=='close' else 0
+    hz=z+.52+.037*reaction
+    if comic_mode and 'head' not in parts:
+        key(edge,x,hz,-.21)
+        key(shine,x-.15,hz+.256,-.49)
     key(rim,x+.016*reach,hz)
     key(head,x,hz,.06*sin(3*t) if flying else 0)
     gaze=ease((dt-.25)/.5)-ease((dt-job['hold']+.14)/.5)
@@ -277,9 +305,11 @@ for f in range(1,sc.frame_end+1):
         ex=x+.158*(1-turn)+(2*i-1)*(.085+.028*turn)
         key(white,ex,hz+.025,0,1,blink)
         key(pupil,ex+.026*(1-gaze),hz+.026,0,1,blink)
-        key(brow,ex,hz+.168+.024*turn,.14*(2*i-1))
+        key(brow,ex,hz+.168+.024*turn+.029*reaction,.14*(2*i-1)+.25*reaction)
+        if comic_mode and 'head' not in parts:
+            key(glints[i],ex+.026*(1-gaze)-.009,hz+.026+.024*blink,0,1,blink)
     v=job['mouth'][f-1]
-    key(mouth,x+.16*(1-turn),hz-.139,0,1-.28*v,1+2.55*v)
+    key(mouth,x+.16*(1-turn),hz-.139,0,1-.28*v-.41*reaction,1+2.55*v+reaction)
     key(drop,x+.62,z+.44,0,reach,reach)
     push=0 if flying else ease((dt-.2)/2)
     key(co,x+.34-.21*push,.89+.36*push+lift*1.04)
@@ -300,6 +330,9 @@ for f in range(1,sc.frame_end+1):
         for i,ring in enumerate(rings):
             phase=(t*.79+i*.32)%1
             radius=(.38+.87*phase)*(.39 if effect=='spark' else 1)
+            # Contract to zero at the wrap so the ring never jumps across the frame.
+            ring.data.bevel_depth=(.011,.005,.008)[i]*sin(pi*phase)**2+.00001
+            ring.data.keyframe_insert(data_path='bevel_depth',frame=f)
             key(ring,x,1.04+lift,0,radius,radius)
         if bubble:
             objects,lines=bubble
