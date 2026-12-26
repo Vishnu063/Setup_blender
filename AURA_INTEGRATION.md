@@ -1,4 +1,4 @@
-# Aura/Leo production integration
+# Aura production integration
 
 The original user-supplied skill is preserved verbatim at [.agents/skills/what-if-aura-blender/SKILL.md](.agents/skills/what-if-aura-blender/SKILL.md). The local agent entry point is [AGENTS.md](AGENTS.md); explicitly load the [workflow](.agents/workflows/what-if-aura.md) so discovery does not depend on the Antigravity version. If slash workflows are available, invoke /what-if-aura; otherwise ask Antigravity to read the workflow path directly.
 
@@ -6,29 +6,28 @@ The original user-supplied skill is preserved verbatim at [.agents/skills/what-i
 
 Open this checkout in Antigravity and say:
 
-> Read AGENTS.md and run .agents/workflows/what-if-aura.md using profile leo (or aura). Use my attached script and character, preserve the originals, and render the first 20 seconds for approval. Do not render the full episode yet.
+> Read AGENTS.md and run .agents/workflows/what-if-aura.md using profile aura. Use my attached script and character, preserve the originals, and render the first 20 seconds for approval. Do not render the full episode yet.
 
-`python3 aura_pipeline.py validate` checks the skill, workflow and profiles. `python3 aura_pipeline.py doctor leo` or `python3 aura_pipeline.py doctor aura` reports local prerequisites; it is NOT an MCP handshake. `bash setup.sh doctor` remains the legacy preflight. Use MCP get_addon_status and get_scene_info for live connectivity. Preserve unsaved Blender work and append a scene or asset; do not replace the open file.
+`python3 aura_pipeline.py validate` checks the skill, workflow and profiles. `python3 aura_pipeline.py doctor aura` reports local prerequisites; it is NOT an MCP handshake. `bash setup.sh doctor` remains the legacy preflight. Use MCP get_addon_status and get_scene_info for live connectivity. Preserve unsaved Blender work and append a scene or asset; do not replace the open file.
 
 ## Profile selection
 
 | profile | character | final target | preview |
 |---|---|---|---|
 | aura | Original charcoal-headed cast, distinct from reference-video characters; original aura effects and environments | 1080p, native 60 FPS | 720p, 30 FPS |
-| leo | User's approved Leo 3D master: swept brown hair, peach face, red zip hoodie, white lightning T-shirt, dark cargo pants, red sneakers, headphones, backpack | 1080p, 30 FPS | 720p, 30 FPS |
 | legacy | Existing park/pier demo through setup.sh, unchanged | Existing 24 FPS renderer | Existing demo settings |
 
-Leo's identity overrides the generic character-modeling directions in the original skill. Apply cinematic lighting, camera grammar and story-appropriate effects without replacing his face, geometry, hairstyle, clothes, rig or material identities. Do not silently apply an outline or cel shader to the master. If a special rendering look is requested, test it on a separate copy and seek approval. The master is an external private file, **not included in Git**. Place the delivered Leo-Rigged.blend at private/characters/Leo-Rigged.blend (or give a verified path with --master). Append LEO • Character and LEO • Rig and their dependencies; keep the studio collection optional. Check actual rig names and actions before assuming availability.
+Create a new original character based on the user's approved reference; if no reference is provided, propose a distinct character design and obtain approval before modeling. Build a reusable articulated rig, facial expressions, lip-sync shapes, materials and action library. Do not use a previous character or copy a reference video's identifiable protagonist. The approved master will be an external private file, **not included in Git**. Place it at private/characters/Master-Character.blend (or provide a verified path with --master).
 
-`python3 aura_pipeline.py fingerprint private/characters/Leo-Rigged.blend` prints a SHA-256; retain it in the private episode record. `python3 aura_pipeline.py verify-master private/characters/Leo-Rigged.blend SHA256` checks that the master is unchanged. Use versioned working copies.
+`python3 aura_pipeline.py fingerprint private/characters/Master-Character.blend` prints a SHA-256; retain it in the private episode record. `python3 aura_pipeline.py verify-master private/characters/Master-Character.blend SHA256` checks that the master is unchanged. Use versioned working copies.
 
-Inspect LEO_RIG properties: leg_ik.L/R, arm_ik.L/R (leg IK default; arm FK default). Reuse the named Leo | Idle, Walk cycle, Run cycle, Jump, Glide, Land and nine Face actions from the delivered asset. Actions are not automatically blended or retargeted; check root motion and foot planting. For dialogue use viseme_AA, viseme_EE, viseme_OH, viseme_OO, viseme_FV, viseme_MBP, viseme_REST. Key one principal mouth shape at a time, blend carefully, check Mouth shapes, Teeth and Tongue drivers. Scale timings in seconds when moving between 30 and 60 FPS; do not simply change scene FPS and speed up action playback.
+Inspect the actual rig, IK, mouth shape keys and actions before use. Document their names, frame rates, control mapping and limitations. Reuse approved actions, but check transitions, root movement and foot planting. Scale timings in seconds when moving between 30 and 60 FPS; do not simply change scene FPS and speed up action playback.
 
 ## Audio and picture
 
 Use existing Kokoro ONNX models and authorized speaker voices; isolate dependencies. Synthesize per line before keyframing and measure the real WAV duration. Align timed phonemes if a verified native solution exists; otherwise label the approximation and inspect it. Do not install Rosetta, use paid services, or fetch a reference soundtrack. Original or authorized local SFX/ambience only. Mix narration, dialogue and SFX with headroom, target approximately -14 LUFS for the final YouTube mix and avoid clipping.
 
-Use FFmpeg to assemble consistent H.264/AAC clips and output 48 kHz stereo. For the final file run `python3 aura_pipeline.py check-video aura final /path/to/film.mp4 600` (or leo; replace 600 with the actual duration). For the pilot run `python3 aura_pipeline.py check-video leo preview /path/to/pilot.mp4 20`. It verifies frame count, resolution, rate, duration and audio; it does not evaluate creative quality or prove a render was native. Inspect actual rendered frames and playback, audio timing and visible motion.
+Use FFmpeg to assemble consistent H.264/AAC clips and output 48 kHz stereo. For the final file run `python3 aura_pipeline.py check-video aura final /path/to/film.mp4 600` (replace 600 with the actual duration). For the pilot run `python3 aura_pipeline.py check-video aura preview /path/to/pilot.mp4 20`. It verifies frame count, resolution, rate, duration and audio; it does not evaluate creative quality or prove a render was native. Inspect actual rendered frames and playback, audio timing and visible motion.
 
 ## M1 8GB and recovery
 
