@@ -4,7 +4,7 @@ Work only in this standalone checkout. Leave existing projects and other reposit
 
 ## Choose the production workflow first
 
-For original cinematic aura requests, read AGENTS.md, AURA_INTEGRATION.md, visual_profiles.json, .agents/skills/what-if-aura-blender/SKILL.md and .agents/workflows/what-if-aura.md. The selected profile governs character identity and render settings. Create a new original character, then preserve its approved master rig unchanged. Follow the 20-second pilot approval gate; do not run the legacy benchmark on these requests as a substitute. The existing steps below apply to the legacy 24 FPS demo only.
+For original cinematic aura requests, read AGENTS.md, AURA_INTEGRATION.md, visual_profiles.json, .agents/skills/what-if-aura-blender/SKILL.md and .agents/workflows/what-if-aura.md. The selected profile governs character identity and render settings. Create a new original character, then preserve its approved master rig unchanged. Follow the 20-second pilot approval gate; do not run the legacy benchmark on these requests as a substitute. For blocky fantasy requests select fantasy and read FANTASY_INTEGRATION.md, .agents/skills/roblox-fantasy-story-blender/SKILL.md and .agents/workflows/roblox-fantasy.md instead. The existing steps below apply to the legacy 24 FPS demo only.
 
 1. Run `bash setup.sh doctor` and `bash setup.sh test`. Check RAM and free storage. Reuse the existing Python audio environment. Ask before installing anything. Keep all credentials and artwork private. Do not change remote access, expose port 9876, install Rosetta or spend money.
 2. Inspect the Blender MCP connection with get_addon_status and get_scene_info. Never claim a live connection from a port check. If disconnected, ask me to open Blender, press N over the 3D view and start the server from the MCP add-on panel. Continue independent preparation.
@@ -23,4 +23,5 @@ Use the optional second argument for a named scene. Append only once. Preserve u
 6. For a new story, write a fresh JSON shot list following the README. Compute duration before rendering. Use the existing vocabulary only. Extend the renderer and tests first if the story needs new actors, settings or actions. Never fill unsupported scenes with repeated stock footage. Keep story content separate from rendering code.
 7. Use my already authorized Google Drive project directory for private previews and reports. If using mounted Drive, follow README. Otherwise use the existing authenticated gdrive CLI after checking its help, existing folder and filenames. Upload only requested deliverables in a new version folder, check remote sizes or checksums and provide private links. No public sharing. If unavailable, retain local outputs.
 8. Report what actually ran, output paths, render speed, unresolved defects and which assets were used. Keep full 60-segment production and merges paused for my review.
+
 
