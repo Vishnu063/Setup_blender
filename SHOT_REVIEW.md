@@ -41,3 +41,21 @@ lamp-reach target gap was about 60 mm; the rigid step turn still lacks
 world-locked support verification. Guide Flite phoneme cues were extracted
 from the same synthesized lines with waveform correlation above 0.98. Do
 not promote those results into a claim of real Kokoro alignment.
+
+## V5 clarity before episode approval
+The director requested clearer video, not a new cast or slower pacing.
+Reframe so the face, hands and story prop remain in view together when
+their interaction matters; avoid unintentional head crops and reserve
+caption space. Use deliberately cropped inserts only when they communicate
+one specific story event. Reduce background competition without recolouring
+the approved characters. Preserve story-critical signage, switches, lamps
+and props. Avoid face blur, clipped highlights and heavy bloom. Render
+at actual 1920x1080 (not upscale) with antialiased edges and readable
+captions. Verify with normal-speed playback and separate native EEVEE
+keyframes or contiguous clips; identify which rendering path actually
+produced each result. Do not certify native EEVEE using software exports.
+For these pilots, all 480 evaluated pose, mouth and attached-object frames
+matched the V4 copies; Pip's bell inserts increased minimum visible
+bounding-corner fractions from 57.5/60 percent to all corners inside
+with at least 13 percent screen margin. This is a framing measure, not a
+rig collision or final picture-quality guarantee.

@@ -88,3 +88,32 @@ feet and hand contacts numerically and visually, compare expressions to the
 actual spoken line, inspect shadows and readable silhouettes, and retain the
 exact source/voice/aligner in the report. The reduced CPU preview approximates
 the viseme geometry and cannot prove final lighting or full phoneme shapes.
+
+## V5 visual clarity gate (no change to pacing or rig)
+
+Build a fresh look-development copy of the existing V4 scenes:
+
+    bash pilots/run_v5_preview.sh private/v4-take01 private/v4-take01 private/v5-take01
+
+The second argument holds the exact V4 WAV and SRT files. Do not use the
+V4 guide track for a final episode. V5 fits the bell and protagonist together
+for both Pip inserts, mutes selected non-story background materials using
+object-level overrides, and adjusts EEVEE exposure, key/fill/rim balance,
+roughness and render samples. Nori's chart, house-number labels, lamp and
+photo remain unmodified. The code is specific to these pilots, not an
+automatic shot reframer for arbitrary casts. It keeps every pose,
+expression, clip length and camera cut timing. The fast preview is rendered
+from Blender geometry at 2240x1260, downsampled to 1920x1080 with Lanczos
+and encoded at 30 fps; it is not an upscale of the previous MP4.
+It is still a software preview; only native EEVEE shows the final lighting.
+Run the evaluated 480-frame regression:
+
+    blender -b -Y --python-exit-code 1 -P pilots/verify_v5.py -- private/v4-take01 private/v5-take01
+
+Render native 1080p keyframes and a short contiguous shot before final:
+
+    blender -b private/v5-take01/Pip-V5.blend -Y --python-exit-code 1 -P pilots/native_render.py -- private/pip-v5-native-check 315 344 100 16
+
+On the M1 8 GB, use a single Blender worker, short frame ranges and resumption
+from numbered frames. A sharp frame or software preview does not certify
+motion or final lighting. Check the native clip at normal playback speed.

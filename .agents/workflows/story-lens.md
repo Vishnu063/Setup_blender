@@ -46,3 +46,13 @@ shapes during direct speech. Render short contiguous EEVEE motion checks
 before scaling to longer sequences. Record unresolved defects and approval
 status. Never claim a guide preview or a selected native excerpt is the
 completed native episode.
+
+### V5 clarity pass
+For the existing Pip/Nori V4 scene pair use pilots/run_v5_preview.sh as
+documented in pilots/README.md. Reframe only problematic shots, keep the
+art direction and cast unchanged, validate all 480 pose frames with
+pilots/verify_v5.py, inspect native 1080p keyframes and a normal-speed clip.
+Do not confuse the 1080p software geometry preview with final native EEVEE.
+For new stories apply the shared SHOT_REVIEW.md clarity gate, not V5's
+hardcoded pilot framing ranges. Require genuine local Kokoro alignment and
+pilot approval before episode rendering.

@@ -67,3 +67,16 @@ aligner (Rhubarb or PocketSphinx phoneme alignment); if unavailable, record
 the explicit guide-only status and never certify Kokoro lip sync. Use distinct
 warm and cool light sources and actual native EEVEE test motion, then render
 full quality on the local machine once approved. Keep the CPU preview labeled.
+
+## Clarity gate (V5)
+Keep the approved cast and normal playback speed. Establish clear visual
+hierarchy: the face or hand/prop contact is readable first, then the setting.
+Do not crop a face accidentally during key reactions. Use a native 1080p
+render for final picture approval, soft directional lighting and controlled
+shadow contrast; keep comic outlines and facial details crisp. Render short
+1080p geometry previews for iteration, clearly distinguish them from native
+EEVEE, and never pass an upscale off as a source-resolution render.
+Read SHOT_REVIEW.md before marking a pilot ready. Preserve the original
+shot timing, rig and expressions when only clarity is requested. Verify
+motion and dialogue at normal playback; record remaining guide-voice and
+physical-contact blockers. No full episode until the director approves.
