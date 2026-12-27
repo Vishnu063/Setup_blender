@@ -10,3 +10,7 @@ Use original stories, artwork, characters and dialogue; do not copy identifiable
 ## Shot review before production
 
 Read [the shared review checklist](SHOT_REVIEW.md) and relevant private lessons before blocking. Follow it on the actual encoded pilot and each batch. Record timestamps, unresolved issues and retest evidence. Stop after the 20-second pilot for approval.
+
+## Story Lens screenplay routing
+
+For Pip, Nori, an original comic ability puzzle or blocky survival mystery, load .agents/skills/story-lens-blender/SKILL.md and .agents/workflows/story-lens.md. Prepend the generated story_lens.py header when drafting the screenplay. Explicit skill selections take priority. Keep other projects on their existing workflows.

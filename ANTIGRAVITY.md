@@ -25,3 +25,6 @@ Use the optional second argument for a named scene. Append only once. Preserve u
 8. Report what actually ran, output paths, render speed, unresolved defects and which assets were used. Keep full 60-segment production and merges paused for my review.
 
 
+
+
+For Story Lens, Pip or Nori follow .agents/workflows/story-lens.md. Use story_lens.py to insert the selected mode and actor into the script. Keep the original Aura and Fantasy production profiles separate.

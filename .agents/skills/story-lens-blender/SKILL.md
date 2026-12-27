@@ -1,0 +1,29 @@
+---
+name: story-lens-blender
+description: Direct original comic superpower stories with Pip or blocky 3D survival mysteries with Nori. Select one mode from the screenplay and prepare a reviewed 20-second Blender pilot.
+---
+
+# Story Lens
+
+Use for an explicit Story Lens request, Pip or Nori, a narrated ability puzzle, or a blocky survival mystery. An explicit different skill wins. For mixed requests ask which visual treatment leads before changing rigs. Follow .agents/workflows/story-lens.md. Preserve existing Aura and Fantasy scripts and characters. These are two new treatments with their own original rigs. Only reuse the existing profiles for technical output validation.
+
+## 1. Route the script
+Start each screenplay with the header produced by story_lens.py. Use one mode per project. Preserve supplied lines. In shot notes record time range, camera, subject, visible action, expression, sound, caption, transition and changed state. Use the actual Kokoro WAV duration before locking cuts. Narrative beats may span several shots.
+
+## 2. Comic mode / Pip
+Use a charcoal round face, teal cap, coral headphones, yellow jacket, high-contrast eyes and stepped color bands. Pip is a sound courier who notices tiny details. Lead a turn with the eyes and tip the cap toward the sound. Keep a clear silhouette against a layered, inhabited backdrop. Use contour lines in the shot assembly and protect the eye whites from bloom. Establish the prop, show an unexpected reaction, then pull wide for the consequence. Use short uppercase speech bubbles only for character dialogue, with tails tracking the speaker. Use a separate legible background behind text. Let narration describe the dilemma while the image supplies the joke. Alternate scale on a change of information. No mandatory cut interval.
+
+## 3. Survival mode / Nori
+Nori repairs town signals. Preserve her twin buns, mint clips, teal parka, pack and amber collar. Use a spatial 3D set, rigid shoulder and hip arcs, compact poses, eyes and mouth readable at mobile size. Show the safety rule in an establishing wide. Follow with a violation, the witness reaction and a costly choice. Carry one landmark across cuts. Shift from cool daylight to local practical light while preserving skin tones. Frame over shoulders for discovery and close on the deciding expression. Use short lower-center yellow captions with dark strokes, timed to speech. Leave room for hands and faces. Avoid comic bubbles unless explicitly requested.
+
+## 4. Reference boundaries
+Study notes from timeline thumbnails, not a measurement of motion, audio or original production tools.
+- https://www.youtube.com/watch?v=u5XXfXkdz1g — 00:01 foreground object, 00:04 watch close-up, 00:08 stadium wide, 04:06 travel insert, 08:36 comic dialogue.
+- https://www.youtube.com/watch?v=c0KmOCOywLw — 00:08 overhead geography, 00:48 view through a window, 02:26 eye reaction, 04:35 dark reverse angle, 09:11 distressed close-up.
+Use original plots, costumes, props, staging and lines. Never import video frames or soundtrack as assets.
+
+## 5. Actor contract
+These are starter FK rigs. Append the complete actor hierarchy including its mesh children, excluding the ground, camera and lights. Preserve world transforms. Check the named Listen and Signal actions and Mouth > Open. Make additional poses and blink controls as needed. Key Open from actual dialogue on a shot copy. This single shape gives approximate mouth opening only. Never load the old R6 face_state or unrelated V3 actions on these rigs. For final renders add and validate contact and limb controls as needed. Preserve the approved master.
+
+## 6. Review
+Read SHOT_REVIEW.md and private lessons first. Show a muted viewer the rule, choice and consequence. If any is unclear, fix staging. Check the hand anchor and support foot frame by frame, caption contrast, lighting, prop continuity, spoken timing and sound separately. Retest before recording lessons. Stop after the 20-second pilot until explicitly approved.

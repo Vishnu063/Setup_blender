@@ -1,0 +1,22 @@
+---
+description: Route a screenplay to Pip comic or Nori survival and stop after the reviewed pilot.
+---
+
+1. Read .agents/skills/story-lens-blender/SKILL.md and SHOT_REVIEW.md. Run python3 aura_pipeline.py validate. Use the user's choice or match the premise. Prepend the output of one command to the screenplay, keeping any supplied script intact.
+   - `python3 story_lens.py comic "What if every echo arrived early?"`
+   - `python3 story_lens.py survival "The town where every light must stay on"`
+2. Verify Blender, Kokoro, FFmpeg and actual MCP handshake separately. Use the matching saved character. If missing, generate in a fresh folder from the repo root with `blender -b -Y --python-exit-code 1 -P characters/story/build_cast.py -- Pip private/story` or replace Pip with Nori. This builds a portrait studio file, not an episode. Protect unsaved work. Never run the generator in the live editor.
+3. Create a separate 16:9 scene. Append only the actor. Use a single worker on M1, EEVEE if available, version-appropriate engine ID, verify the look against the Cycles portrait and checkpoint each shot. Adjust action timing from 30 fps by seconds. Render the pilot at 30 fps. Use the selected final fps for native final key timing after approval.
+4. Stage the supplied story or use the original test below. Generate speech first. Create the sets and missing poses. Mix speech, room tone and effects to 48 kHz stereo. Inspect the assembled MP4. Run `python3 aura_pipeline.py check-video aura preview private/pilot.mp4 20` for comic or substitute fantasy for survival. These names select delivery specs only. Investigate flagged intervals. Save verified fixes via the lesson command using the validation profile and prefix the defect with the Story Lens mode. Save privately, verify authorized Drive uploads and wait for approval.
+
+### Comic pilot
+- 0–4 s. Macro on a delivery bell ringing under Pip's still hand. Narrator says “You heard the bell four seconds before you touched it.” Cut on the ring.
+- 4–9 s. Medium. Pip touches the bell. Silence. He tilts his cap. Bubble reads “HELLO?” Hold the reaction.
+- 9–15 s. Wide under a crowded station clock. Glass shatters in the audio. The clock is intact. Pip spots a child below it.
+- 15–20 s. Track Pip pulling the child clear. Cut wide as the clock face cracks. Narrator says “This time, you listened.” Keep both clear of falling glass.
+
+### Survival pilot
+- 0–5 s. Crane over a hillside of lamps. Narrator says “Every house had to keep one light burning.” A single lamp goes out.
+- 5–10 s. Over Nori's shoulder. The dark house disappears from the wall map. A relay clicks. Hold the empty space.
+- 10–15 s. Close on her eyes, then the fuse in her palm. Nori says “That's my brother's street.” Let the room fall quiet.
+- 15–20 s. Match cut to a second fuse socket. She reaches for her own lamp. Its light flickers as a knock comes from inside the map. Cut on her reaction.
