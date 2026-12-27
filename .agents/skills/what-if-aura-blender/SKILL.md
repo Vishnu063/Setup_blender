@@ -117,3 +117,12 @@ Follow this exact sequence for every project:
 Read [the shared review checklist](../../../SHOT_REVIEW.md) and relevant private lessons before blocking. Follow it on the actual encoded pilot and each batch. Record timestamps, unresolved issues and retest evidence. Stop after the 20-second pilot for approval.
 
 For Aura, scrub the composited frames with glow off and on. Keep the contact silhouette and gaze readable at both settings. Move rings, streaks, bubbles and HUD away from eyes and hands. Match the planted IK target to the surface through camera moves. At 60 fps, retime action and speech in seconds, including brief holds.
+
+## V6 reference-informed refinements
+Follow REFERENCE_CINEMATIC.md and SHOT_REVIEW.md. Use meaningful short cuts
+and deliberate holds, with an action or state change visible on each shot.
+Use the native original profile, material separation and controlled warm/cool
+lighting. Preserve approved character identity and facial clarity. Do not
+copy third-party designs, scenes or audio. Generate actual Kokoro stems first,
+validate frame ranges and speech slots with shot_timing.py, then review
+normal-speed motion and original synchronized audio. Follow the pilot gate.

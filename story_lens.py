@@ -18,7 +18,7 @@ Voice: Kokoro
 Pilot: 20 seconds, 1280x720, 30 fps, 600 frames. Stop for approval.
 Final: 1920x1080, {fps} fps, 16:9
 Technical validation only: {contract}
-Read .agents/skills/story-lens-blender/SKILL.md and SHOT_REVIEW.md before blocking."""
+Read .agents/skills/story-lens-blender/SKILL.md, REFERENCE_CINEMATIC.md and SHOT_REVIEW.md before blocking. Validate a frame-accurate shot plan with shot_timing.py."""
 
 
 if __name__ == "__main__":

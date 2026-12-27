@@ -107,3 +107,12 @@ Build stylized curved flame meshes or camera-facing billboard cards arranged in 
 Read [the shared review checklist](../../../SHOT_REVIEW.md) and relevant private lessons before blocking. Follow it on the actual encoded pilot and each batch. Record timestamps, unresolved issues and retest evidence. Stop after the 20-second pilot for approval.
 
 For Fantasy, block with rigid shoulder and hip pivots. Lead turns with a listening pose, stagger arm motion and transfer weight before stepping. Match root travel to stance contact. Check the evaluated sole, hilt and face decal on each critical frame. Keep exactly one expression visible and reserve speaking decals for audible character lines. Confirm the power change survives the next wide cut.
+
+## V6 reference-informed refinements
+Follow REFERENCE_CINEMATIC.md and SHOT_REVIEW.md. Use meaningful short cuts
+and deliberate holds, with an action or state change visible on each shot.
+Use the native original profile, material separation and controlled warm/cool
+lighting. Preserve approved character identity and facial clarity. Do not
+copy third-party designs, scenes or audio. Generate actual Kokoro stems first,
+validate frame ranges and speech slots with shot_timing.py, then review
+normal-speed motion and original synchronized audio. Follow the pilot gate.

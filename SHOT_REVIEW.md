@@ -59,3 +59,14 @@ matched the V4 copies; Pip's bell inserts increased minimum visible
 bounding-corner fractions from 57.5/60 percent to all corners inside
 with at least 13 percent screen margin. This is a framing measure, not a
 rig collision or final picture-quality guarantee.
+
+## V6 uploaded reference
+Sampled 3D frames support stronger material separation, warm/cool contrast,
+and information-led editorial cuts. See REFERENCE_CINEMATIC.md for exact
+sample windows and limits. No audio track was present; production audio
+targets are proposed, not measured from the reference. For each newly planned
+shot, validate contiguous frames and actual speech slots with shot_timing.py.
+Do not accept the plan until normal-speed playback shows a readable action
+and consequence. Review surface look on the native EEVEE output with
+protected faces and original materials intact. Mark all untested motion,
+Kokoro alignment, and native final render checks pending.

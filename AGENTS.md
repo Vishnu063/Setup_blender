@@ -14,3 +14,11 @@ Read [the shared review checklist](SHOT_REVIEW.md) and relevant private lessons 
 ## Story Lens screenplay routing
 
 For Pip, Nori, an original comic ability puzzle or blocky survival mystery, load .agents/skills/story-lens-blender/SKILL.md and .agents/workflows/story-lens.md. Prepend the generated story_lens.py header when drafting the screenplay. Explicit skill selections take priority. Keep other projects on their existing workflows.
+
+## V6 reference-informed production standard
+Read REFERENCE_CINEMATIC.md for all Aura, Fantasy and Story Lens requests.
+Validate each new shot plan using shot_timing.py before building the pilot.
+Use the existing cast and profile; texture and lighting improvements must
+not replace the approved characters, face system or animation. Never infer
+audio settings from a silent reference. Verify original Kokoro delivery and
+native EEVEE in addition to the visual checklist.

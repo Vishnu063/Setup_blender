@@ -56,3 +56,10 @@ Do not confuse the 1080p software geometry preview with final native EEVEE.
 For new stories apply the shared SHOT_REVIEW.md clarity gate, not V5's
 hardcoded pilot framing ranges. Require genuine local Kokoro alignment and
 pilot approval before episode rendering.
+
+## Reference-informed V6 preflight
+Read REFERENCE_CINEMATIC.md and use the selected profile's original cast.
+Validate the shot plan using `python3 shot_timing.py private/shot-plan.json`.
+Address flagged holds, repeated state changes and speech overflow before
+animating. Apply material changes on a separate shot copy, inspect native EEVEE
+frames and motion, and verify genuine Kokoro audio before final approval.

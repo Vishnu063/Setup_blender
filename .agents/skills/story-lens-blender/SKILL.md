@@ -80,3 +80,12 @@ Read SHOT_REVIEW.md before marking a pilot ready. Preserve the original
 shot timing, rig and expressions when only clarity is requested. Verify
 motion and dialogue at normal playback; record remaining guide-voice and
 physical-contact blockers. No full episode until the director approves.
+
+## V6 reference-informed refinements
+Follow REFERENCE_CINEMATIC.md and SHOT_REVIEW.md. Use meaningful short cuts
+and deliberate holds, with an action or state change visible on each shot.
+Use the native original profile, material separation and controlled warm/cool
+lighting. Preserve approved character identity and facial clarity. Do not
+copy third-party designs, scenes or audio. Generate actual Kokoro stems first,
+validate frame ranges and speech slots with shot_timing.py, then review
+normal-speed motion and original synchronized audio. Follow the pilot gate.

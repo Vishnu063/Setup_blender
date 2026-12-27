@@ -28,3 +28,13 @@ Use the optional second argument for a named scene. Append only once. Preserve u
 
 
 For Story Lens, Pip or Nori follow .agents/workflows/story-lens.md. Use story_lens.py to insert the selected mode and actor into the script. Keep the original Aura and Fantasy production profiles separate.
+
+## V6 reference-informed instructions
+Use REFERENCE_CINEMATIC.md for both visual profiles and Story Lens.
+For new scripts, create a private zero-based frame shot plan and run
+`python3 shot_timing.py private/shot-plan.json` before production.
+For the existing pair use the V6 native look pass documented in pilots/README.md.
+Generate actual Kokoro speech, measure timings, and review picture/audio at
+normal speed. Do not accelerate the output or put private reference footage
+in Git. Stop for the reviewed pilot; native 1080p frames alone are not a
+complete animation test.

@@ -117,3 +117,20 @@ Render native 1080p keyframes and a short contiguous shot before final:
 On the M1 8 GB, use a single Blender worker, short frame ranges and resumption
 from numbered frames. A sharp frame or software preview does not certify
 motion or final lighting. Check the native clip at normal playback speed.
+
+## V6 reference-informed surface/lighting pass
+
+The existing V5 masters remain unchanged. Use the commands in
+REFERENCE_CINEMATIC.md to build the separate V6 shot copies, then:
+    
+    blender -b -Y --python-exit-code 1 -P pilots/verify_v6.py -- private/v5-take01 private/v6-take01
+
+This checks evaluated 480-frame motion, camera, facial geometry, protected
+material slots, markers, actions and packed audio metadata. Use
+pilots/native_render.py on the V6 files for real native frames and clips.
+Existing software rasterizer cannot show the V6 procedural texture graphs
+or native lighting. Do not deliver the old software preview as V6.
+The V6 look pass intentionally retains prior duration/cuts: existing pilot
+pacing was already revised in V3. New shot plans are checked separately by
+shot_timing.py. Real Kokoro alignment and Nori's support/contact validation
+remain prior requirements, not fixes accomplished by a material pass.
