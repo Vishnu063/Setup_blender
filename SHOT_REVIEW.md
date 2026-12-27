@@ -18,3 +18,13 @@ The director reported multiple mistakes. These notes cover selected Drive playba
 3. Compare both sides of every cut for eyeline, grip, costume, effect state and screen direction. Inspect the full frame at phone size. Keep captions clear of the action and group words by meaning. Listen to actual Kokoro dialogue against the mouth and subtitle cues. Mark unavailable checks as pending.
 4. Run `python3 aura_pipeline.py check-video fantasy final private/pilot.mp4 20` using the actual path, profile and phase. Use preview for 720p. The decoded scan flags black, freeze and silence intervals. Inspect intentional holds and pauses in context. A clean scan cannot establish story quality or speech sync.
 5. Save a private row per finding with shot ID, time, expected action, observed result, suspected cause, change, before/after evidence and status. Re-render affected shots and both adjacent cuts. Keep unresolved flags open. Only after verifying a fix, use `python3 aura_pipeline.py lesson fantasy "defect" "fix" "evidence" "result"` with actual values and profile. Read relevant entries again before the next production. Never assume a recorded lesson fixes the rig automatically.
+
+## Pacing feedback (Pip and Nori V2)
+
+The director found the pace too slow. Rehearse the same story in less time
+with individual cut and action timing. Retain conversational narration
+tempo, avoid overlong silent holds, and preserve contact and reaction beats.
+The tested V3 target is 16 seconds at 30 fps; this is not a mandate to
+speed up every story. Check speech slot length, cut adjacency, and actual
+world-space grip through action. The short CPU-rendered previews and
+native EEVEE key frames are separate evidence.

@@ -33,3 +33,19 @@ Read SHOT_REVIEW.md and private lessons first. Show a muted viewer the rule, cho
 For comic rescues establish danger, victim and exit together. Show the rescuer looking at the victim, then contact before shared motion. Scrub the grip, feet and shard paths through release. Stagger passenger reactions. Hold a safe wide after impact.
 For survival choices repeat a distinctive door color and number across house, circuit and family photo. Hold before and after the outage. Show the spare in hand and both sockets before the reach. Check on a phone with sound off that the cost of the choice is clear.
 Record timestamped failures and verify corrections on the new cut. A container check cannot certify acting or contact.
+
+## Normal speed, revised V3 direction
+
+User feedback after V2: the action and story feel too slow. Time the shot plan
+from actual spoken line durations and meaningful on-screen actions. Cut on
+the next event as soon as the previous one reads. Avoid repeated static
+reaction shots, delayed gestures and slow decorative zooms. Brief dramatic
+holds are deliberate and justified by the story. Keep frame rate unchanged;
+use shot-specific keyframe timing with eased body motion and hard camera cuts.
+Check normal-speed playback before calling a pilot ready. For rescue actions,
+maintain hand contact through the pull with a non-stretch IK or verified
+constraint. Check actual foot contact separately. Check eyes, mouth and
+reaction on the spoken words. Use measured Kokoro dialogue with clear
+speaker roles and explicit cue ranges; label waveform-based sync as approximate.
+Verify the actual native EEVEE render for framing, lighting and shadows.
+Preview rasterization alone cannot certify the final lighting.

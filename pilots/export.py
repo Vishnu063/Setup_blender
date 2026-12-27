@@ -1,7 +1,7 @@
 import bpy as b,numpy as np,sys,struct
 s=b.context.scene
 dest,frames=sys.argv[-2:]
-choose=range(1,601) if frames=='all' else [int(q) for q in frames.split(',')]
+choose=range(s.frame_start,s.frame_end+1) if frames=='all' else [int(q) for q in frames.split(',')]
 s.frame_set(1);deps=b.context.evaluated_depsgraph_get()
 obs=[o for o in s.objects if o.type in ('MESH','FONT')]
 with open(dest,'wb') as out:

@@ -23,3 +23,13 @@ description: Route a screenplay to Pip comic or Nori survival and stop after the
 
 ### V2 rehearsal
 For the paired test stories follow pilots/README.md and run bash pilots/run.sh with a fresh private destination. Inspect Pip at 13–19 seconds and Nori at 3–9 and 12–19 seconds against the V2 continuity checks. Label scratch speech and software previews. Confirm final Kokoro timing and native EEVEE frames separately. Keep prior takes and stop for pilot approval.
+
+### Normal-speed rehearsal (V3)
+The 16-second paired rehearsal is the director's revision to V2, so keep the
+30 FPS scene timing and cut unused holds. Read pilots/README.md for
+pilots/run_v3.sh. Keep the source V2 and masters unchanged. Test native EEVEE
+close-ups and the grip in Pip; review the panel, photo and fuse sequence
+in Nori with sound off and then with actual speech. Verify Kokoro model and
+voices locally and require actual Kokoro before marking final audio ready.
+Keep approximate mouth-envelope cues labeled. Reject unintended clipping,
+sliding, or jumps before expanding a pilot to an episode.
