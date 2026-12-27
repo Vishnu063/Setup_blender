@@ -111,3 +111,9 @@ Follow this exact sequence for every project:
    * Check for: clipping props/hands, washed-out lighting, missing outlines, unreadable silhouettes, or broken eye focus.
    * Fix the biggest visual defect and re-render the preview frame before showing the user.
 5. **Surgical Revisions:** When the user requests a change (e.g., "thicker outlines", "camera closer", "fix hand grip"), modify **only that specific element or shot**—never rebuild approved assets from scratch.
+
+## Shot review before production
+
+Read [the shared review checklist](../../../SHOT_REVIEW.md) and relevant private lessons before blocking. Follow it on the actual encoded pilot and each batch. Record timestamps, unresolved issues and retest evidence. Stop after the 20-second pilot for approval.
+
+For Aura, scrub the composited frames with glow off and on. Keep the contact silhouette and gaze readable at both settings. Move rings, streaks, bubbles and HUD away from eyes and hands. Match the planted IK target to the surface through camera moves. At 60 fps, retime action and speech in seconds, including brief holds.

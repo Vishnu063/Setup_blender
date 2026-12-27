@@ -6,3 +6,7 @@ Select aura for an original cel-shaded cast or fantasy for a new original blocky
 
 Use original stories, artwork, characters and dialogue; do not copy identifiable third-party characters, exact scenes, footage, or soundtracks. Treat reference descriptions as visual vocabulary, not a directive to duplicate an existing video. No paid APIs or installations without approval. Respect the 20-second pilot approval gate. Preserve original .blend files and all user-supplied materials. Record validated lessons locally for future runs.
 
+
+## Shot review before production
+
+Read [the shared review checklist](SHOT_REVIEW.md) and relevant private lessons before blocking. Follow it on the actual encoded pilot and each batch. Record timestamps, unresolved issues and retest evidence. Stop after the 20-second pilot for approval.

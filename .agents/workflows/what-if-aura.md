@@ -12,3 +12,7 @@ description: Produce an original cinematic What If animation using the aura skil
 6. Render a 20-second pilot (720p/30 FPS recommended for M1). Inspect actual motion and audio, check every cut and keyframe, correct defects and rerender only affected shots. Record evidence and lessons. Save the editable pilot and MP4 privately. Stop for explicit approval of the current version.
 7. After approval, render at 1080p/60 FPS unless the user specifies otherwise. One shot/worker at a time; resume verified frames. Never upscale or interpolate a lower frame rate and call it native 60 FPS. Use FFmpeg for mux and final assembly; validate via ffprobe and actual playback.
 8. Verify the approved character master hash (if used), final video, source scene files and QC report. Upload to the already-authorized private Google Drive destination only after confirmation of destination; check remote file size/hash and private visibility. Retain local outputs if Drive is unavailable. Do not merge or publish private material.
+
+## Shot review before production
+
+Read [the shared review checklist](../../SHOT_REVIEW.md) and relevant private lessons before blocking. Follow it on the actual encoded pilot and each batch. Record timestamps, unresolved issues and retest evidence. Stop after the 20-second pilot for approval.

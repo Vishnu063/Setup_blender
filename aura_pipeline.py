@@ -68,6 +68,18 @@ def verify_master(path, expected):
         raise ValueError("Master asset changed")
     return True
 
+def scan_content(path):
+    """Decode the first picture and sound streams. Return review flags with times."""
+    result = subprocess.run([
+        "ffmpeg", "-nostdin", "-hide_banner", "-nostats", "-v", "info",
+        "-xerror", "-i", str(path), "-map", "0:v:0", "-map", "0:a:0",
+        "-vf", "scale=320:-2,blackdetect=d=0.5:pic_th=0.98,freezedetect=n=-60dB:d=2",
+        "-af", "silencedetect=n=-55dB:d=4", "-f", "null", "-"
+    ], stderr=subprocess.PIPE, text=True, check=True)
+    return re.findall(r"(?:black_start|freeze_start|silence_start):\s*[\d.eE+-]+",
+                      result.stderr)
+
+
 def check_probe(data, settings, audio, seconds):
     if seconds <= 0 or (seconds * settings["fps"]).denominator != 1:
         raise ValueError("Seconds must map to a positive whole frame count")
@@ -145,7 +157,12 @@ def main():
                 if args.fps not in allowed:
                     raise ValueError("Unsupported FPS for this profile/phase")
                 settings["fps"] = args.fps
-            print(json.dumps(check_probe(data, settings, p["audio"], args.seconds), indent=2))
+            checks = check_probe(data, settings, p["audio"], args.seconds)
+            flags = scan_content(args.path)
+            print(json.dumps(dict(checks, review_flags=flags), indent=2))
+            if flags:
+                print("Review flagged intervals before delivery", file=sys.stderr)
+                return 2
         elif args.command == "lesson":
             record_lesson(LEDGER, args.profile, args.defect, args.fix, args.evidence, args.result)
             print("Lesson saved to private ledger")

@@ -1,0 +1,20 @@
+# Fallen God review and repeatable checks
+
+The director reported multiple mistakes. These notes cover selected Drive playback frames. Times are approximate. Audio, source resolution, continuous motion and lip sync were not assessed. Check the local export before assigning a cause. Keep private footage, Drive links and reports out of Git.
+
+| Time | Visible evidence | Correction and acceptance test |
+|---|---|---|
+| 00:04 | The upright blade overlaps the guard's forearm. A rectangular block hides Kai's lower pose. | Stage the guard in three-quarter profile. Attach the grip to a hand socket. Show Kai's support and restraints before pushing in. The blade and wrist must read separately at phone size. |
+| 00:12 | The violet close-up cuts through the mouth and leaves the contact point ambiguous. | Hold a side view through approach, barrier contact and fracture. Cut to the eyes after the break. Check the frame before, at and after contact with glow disabled. |
+| 00:33 | Bare counters flank a largely empty fountain square. | Dress the nearest stall with fruit, place the cart on Kai's path and animate the catch. Add staggered shoppers using linked assets. Keep a clear path between Kai and Mira. |
+| 05:49 | Pale gold figures blend into the warm architecture. | Separate values with a cooler background or rim. Check the flashback in grayscale. Keep halo fragments distinct from the figures. |
+| 08:07–08:14 | A two-arm casting close-up cuts to a stride with a thin ground ring. A large flat pink shape behind the actors competes with the duel. | Inspect materials and effect layers before diagnosing the pink region. Carry the charge through the cut, separate the fighters from debris, show the opponent's response and maintain the direction of force. |
+| 09:53 | Kai faces camera in the square during the closing line. | Check the remaining seconds against the planned overlook, palm spark and reaction. Reserve enough screen time to see the final clue. |
+
+## Before accepting a shot
+
+1. Map script events to frame ranges, actor, target, emotion, prop, camera and expected visible result. Watch muted. Can a viewer identify who acts, what changes and who reacts? Fix blocking before adding effects.
+2. Review at normal speed and scrub contacts. On a static floor measure evaluated support vertices in world units against the actual surface. Flag gaps or penetration over 5 mm and planted anchor drift over 1 cm per stance. Track a heel or toe during a roll. Exclude intentional airborne phases. Earlier studio tests measured 36–61 mm walk gaps and 58–82 mm idle gaps on V1, separate from the video observations.
+3. Compare both sides of every cut for eyeline, grip, costume, effect state and screen direction. Inspect the full frame at phone size. Keep captions clear of the action and group words by meaning. Listen to actual Kokoro dialogue against the mouth and subtitle cues. Mark unavailable checks as pending.
+4. Run `python3 aura_pipeline.py check-video fantasy final private/pilot.mp4 20` using the actual path, profile and phase. Use preview for 720p. The decoded scan flags black, freeze and silence intervals. Inspect intentional holds and pauses in context. A clean scan cannot establish story quality or speech sync.
+5. Save a private row per finding with shot ID, time, expected action, observed result, suspected cause, change, before/after evidence and status. Re-render affected shots and both adjacent cuts. Keep unresolved flags open. Only after verifying a fix, use `python3 aura_pipeline.py lesson fantasy "defect" "fix" "evidence" "result"` with actual values and profile. Read relevant entries again before the next production. Never assume a recorded lesson fixes the rig automatically.

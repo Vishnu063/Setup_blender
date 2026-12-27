@@ -101,3 +101,9 @@ Build stylized curved flame meshes or camera-facing billboard cards arranged in 
 2. **Modular Asset First:** Build the base R6 rig + 2D face-swap material and 1–2 core sets before animating shots.
 3. **20-Second Pilot Test:** Always render and verify the first 20 seconds (opening hook) before building a full multi-minute story.
 4. **Visual QA Loop:** After each key shot, capture a viewport/render preview via Blender MCP and check for: unreadable faces, arms clipping through torsos, dull/washed-out fire colors, or broken camera framing. Fix only the flagged issue without rebuilding approved assets.
+
+## Shot review before production
+
+Read [the shared review checklist](../../../SHOT_REVIEW.md) and relevant private lessons before blocking. Follow it on the actual encoded pilot and each batch. Record timestamps, unresolved issues and retest evidence. Stop after the 20-second pilot for approval.
+
+For Fantasy, block with rigid shoulder and hip pivots. Lead turns with a listening pose, stagger arm motion and transfer weight before stepping. Match root travel to stance contact. Check the evaluated sole, hilt and face decal on each critical frame. Keep exactly one expression visible and reserve speaking decals for audible character lines. Confirm the power change survives the next wide cut.
