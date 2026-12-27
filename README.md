@@ -4,6 +4,38 @@ A standalone Blender 2.5D starter for Antigravity on Apple Silicon. Turn a small
 
 **Start here.** Open this folder in a local Antigravity workspace and say “Read ANTIGRAVITY.md and run the Blender setup.” [Local agent instructions](ANTIGRAVITY.md) include a safe live preview and the handoff for existing V3.1 art.
 
+## Story Lens for Antigravity
+
+Open this branch in Antigravity. Choose one row for each screenplay.
+
+| Mode | Original character | Example pilot |
+| --- | --- | --- |
+| comic | Pip | What if you heard every sound before it happened? |
+| survival | Nori | The town where nobody can turn off the lights |
+
+[Direction guide](.agents/skills/story-lens-blender/SKILL.md) · [Both 20-second scripts](.agents/workflows/story-lens.md) · [Shot review](SHOT_REVIEW.md)
+
+Paste this into Antigravity for both tests.
+
+> Read AGENTS.md and run .agents/workflows/story-lens.md with story-lens-blender. Prepare the comic pilot with Pip, then the survival pilot with Nori, one worker at a time. Include the selected header in each screenplay. Use the two original shot plans, Kokoro and sound effects. Save each pilot separately at 1280×720, 30 fps, 600 frames. Review the actual MP4 against SHOT_REVIEW.md. Preserve existing files. Verify private Drive delivery if authorized. Stop for approval before either full episode.
+
+For a new story, run one header command from the repository root and put its output above your script.
+
+```sh
+python3 story_lens.py comic "What if echoes arrived early?"
+python3 story_lens.py survival "The last light in town"
+```
+
+These commands print directions only. Antigravity still needs to build the shots. To create both editable starters locally in a fresh directory with Blender on PATH, run
+
+```sh
+blender -b -Y --python-exit-code 1 -P characters/story/build_cast.py -- Pip private/story
+blender -b -Y --python-exit-code 1 -P characters/story/build_cast.py -- Nori private/story
+blender -b -Y --python-exit-code 1 -P characters/story/verify_cast.py -- private/story
+```
+
+Keep existing masters and skip generation for any actor already present. The generator creates portrait studios with Listen and Signal actions and an Open mouth shape. Build widescreen scenes separately. Add locomotion, contact controls and dialogue animation for the shot before reviewing it. Keep generated files private.
+
 ## Cinematic aura workflow
 
 For a new original cinematic story, read [AGENTS.md](AGENTS.md), the [Aura integration guide](AURA_INTEGRATION.md), the [production skill](.agents/skills/what-if-aura-blender/SKILL.md) and the [Antigravity workflow](.agents/workflows/what-if-aura.md). Use `aura` (1080p/60 FPS) with a newly approved original character and preserve its master asset for future stories. Preview at 720p/30 FPS for 20 seconds before approval. Run `python3 aura_pipeline.py validate` and `python3 -m unittest -v test_aura_pipeline`. This is an agent-driven workflow, not a new 60 FPS renderer; the legacy demo below is unchanged.
