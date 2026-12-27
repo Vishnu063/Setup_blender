@@ -28,3 +28,16 @@ The tested V3 target is 16 seconds at 30 fps; this is not a mandate to
 speed up every story. Check speech slot length, cut adjacency, and actual
 world-space grip through action. The short CPU-rendered previews and
 native EEVEE key frames are separate evidence.
+
+## V4 motion and dialogue checks
+Pip's baked analytical IK was tested through the 480-frame rehearsal: the
+maximum evaluated ankle-tail mismatch was below 0.001 mm, support target
+drift was zero to measurement precision, flat sole height error was below
+0.001 mm and the rescue hand-to-shoulder target gap was about 10 mm. An
+intermediate step created a shoe overlap during the backwards pull; its
+right-foot landing was rescheduled and the centre separation was measured
+again. Centre separation alone is not a mesh collision test. The Nori
+lamp-reach target gap was about 60 mm; the rigid step turn still lacks
+world-locked support verification. Guide Flite phoneme cues were extracted
+from the same synthesized lines with waveform correlation above 0.98. Do
+not promote those results into a claim of real Kokoro alignment.

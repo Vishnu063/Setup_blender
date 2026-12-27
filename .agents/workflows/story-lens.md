@@ -33,3 +33,16 @@ in Nori with sound off and then with actual speech. Verify Kokoro model and
 voices locally and require actual Kokoro before marking final audio ready.
 Keep approximate mouth-envelope cues labeled. Reject unintended clipping,
 sliding, or jumps before expanding a pilot to an episode.
+
+### V4 performance rehearsal
+Use the V3 shot copies and the V4 instructions in pilots/README.md.
+Generate and measure local Kokoro speech first, align with a tested native
+acoustic aligner, and drive the character's visemes from that same stem.
+Run pilots/run_v4.sh into a fresh directory using existing local model files.
+If local audio dependencies are missing, explicitly mark the test as guide
+only. Validate the planted supports, shoe separation and grip on Pip, step
+turns and lamp reach on Nori, independent gaze/brow/blink movement, and mouth
+shapes during direct speech. Render short contiguous EEVEE motion checks
+before scaling to longer sequences. Record unresolved defects and approval
+status. Never claim a guide preview or a selected native excerpt is the
+completed native episode.

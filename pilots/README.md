@@ -39,3 +39,52 @@ contact, and lip timing. Approve the pacing before expanding duration.
 
 The 16-second rehearsal is a specific revision requested for these two clips.
 Keep the 20-second pilot for new episodes unless the director requests another duration.
+
+## V4: motion, facial acting, aligned dialogue and native rendering
+
+The two V4 shot copies retain the V3 designs, filming rhythm and 16-second
+duration. Pip uses a world-space ankle schedule, deterministic two-bone IK
+baking, separately oriented shoes, pelvis adjustment and a preserved rescue
+constraint. The named live leg constraints remain disabled on the baked shot
+copy to prevent the iterative solver from fighting the bake. Do not apply the
+shot-specific ankle schedule to a different character blindly. Nori's rigid R6
+turn is staged with step cues and a lamp-reach constraint; full world-locked
+support still needs validation. Eye reactions, brows, blinks and mouth shapes
+are independent of the head turns. Original masters and earlier versions stay
+unchanged.
+
+Guide speech tests in this Linux workspace used genuine Flite phoneme timing
+from the exact synthesized line (not estimated from volume). The Flite
+waveform match is checked against the actual stem. This does not establish
+Kokoro timing. For production, use the existing local Kokoro model and voices.
+The V4 pipeline supports either a working native Rhubarb binary or the
+PocketSphinx 5.x Python package with its bundled US English acoustic model.
+PocketSphinx uses two-pass transcript/phoneme forced alignment. It has not
+been executed here because the package is unavailable; verify locally before
+approving final dialogue. Rhubarb output must pass cue coverage validation.
+Never install Rosetta or silently switch to guide speech.
+
+From the project checkout, with the existing local Kokoro environment active:
+
+    bash pilots/run_v4.sh private/v3-take01 private/v4-take01 --model /path/to/kokoro-v1.0.onnx --voices /path/to/voices-v1.0.bin
+
+Use only a verified local aligner (PocketSphinx by default, or set RHUBARB_BIN
+to a working executable). The script fails if the requested speech or aligner
+is not available. For guide-only work explicitly pass --guide; the guide
+phoneme timing route needs the matching Flite library. Use native EEVEE in
+one worker. Set NATIVE_PERCENT=50 and NATIVE_SAMPLES=8 for a reduced-resolution
+test or retain defaults for full 1080p/24-sample output. Keep the actual native
+resolution in the report. The native runner uses numbered frames in a fresh
+directory, preserving interrupted shots. Check available disk and memory.
+A failed clip must be rendered again into a fresh folder, or resume only after
+verifying the remaining frame range and matching settings.
+
+For a native motion check without rendering the complete pilot:
+
+    blender -b private/v4-take01/Pip-V4.blend -Y --python-exit-code 1 -P pilots/native_render.py -- private/pip-grip-check 315 344 50 8
+
+Before approving, inspect the encoded clip at its native frame rate. Verify
+feet and hand contacts numerically and visually, compare expressions to the
+actual spoken line, inspect shadows and readable silhouettes, and retain the
+exact source/voice/aligner in the report. The reduced CPU preview approximates
+the viseme geometry and cannot prove final lighting or full phoneme shapes.

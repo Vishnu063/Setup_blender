@@ -49,3 +49,21 @@ reaction on the spoken words. Use measured Kokoro dialogue with clear
 speaker roles and explicit cue ranges; label waveform-based sync as approximate.
 Verify the actual native EEVEE render for framing, lighting and shadows.
 Preview rasterization alone cannot certify the final lighting.
+
+## V4 character performance and native render gate
+
+Prefer alternating support and swing phases with world-space stance anchors.
+Use an analytical two-bone solve when iterative IK stalls near extension;
+verify evaluated tails against anchors and sole height and horizontal drift
+through every support interval. Avoid crossing feet during pulls and inspect
+both shoes during direction changes. Do not reuse the Pip shot-local control
+schedule for an unrelated rig. Rigid R6 step pivots require their own support
+validation. Verify the actor's hand and target during the full contact interval
+with the actual pose. Lead expressions with a gaze shift, asymmetrical brow
+movement and a short blink appropriate to the beat. Make facial acting visible
+between lines as well as while speaking. Use the exact generated speech stem
+and transcript for timed mouth shapes. Kokoro requires a verified acoustic
+aligner (Rhubarb or PocketSphinx phoneme alignment); if unavailable, record
+the explicit guide-only status and never certify Kokoro lip sync. Use distinct
+warm and cool light sources and actual native EEVEE test motion, then render
+full quality on the local machine once approved. Keep the CPU preview labeled.

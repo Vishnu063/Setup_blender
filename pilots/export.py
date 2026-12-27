@@ -17,6 +17,14 @@ with open(dest,'wb') as out:
         for o in obs:
             mat=view@o.matrix_world
             if o.name=='Mouth':
-                val=o.data.shape_keys.key_blocks['Open'].value
-                for row in range(3):mat[row][2]*=1+2*val
+                keys=o.data.shape_keys.key_blocks
+                if keys.get('Viseme A'):
+                    # Approximate the V4 native shape-key geometry in the fast rigid preview.
+                    dims={'A':(.98,.55),'B':(1.13,1.18),'C':(1.04,2.35),'D':(.99,3.20),'E':(.66,2.72),'F':(.52,1.65),'G':(1.03,.85),'H':(1.10,1.65),'X':(1,1)}
+                    sx=1+sum((p[0]-1)*keys['Viseme '+c].value for c,p in dims.items())
+                    sz=1+sum((p[1]-1)*keys['Viseme '+c].value for c,p in dims.items())
+                    for row in range(3):mat[row][0]*=sx;mat[row][2]*=sz
+                else:
+                    val=keys['Open'].value
+                    for row in range(3):mat[row][2]*=1+2*val
             out.write(struct.pack('12f',*(list(mat[0]/scale)+list(mat[1]/scale)+list(mat[2]))))
