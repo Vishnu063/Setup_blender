@@ -27,3 +27,9 @@ These are starter FK rigs. Append the complete actor hierarchy including its mes
 
 ## 6. Review
 Read SHOT_REVIEW.md and private lessons first. Show a muted viewer the rule, choice and consequence. If any is unclear, fix staging. Check the hand anchor and support foot frame by frame, caption contrast, lighting, prop continuity, spoken timing and sound separately. Retest before recording lessons. Stop after the 20-second pilot until explicitly approved.
+
+## V2 continuity checks
+
+For comic rescues establish danger, victim and exit together. Show the rescuer looking at the victim, then contact before shared motion. Scrub the grip, feet and shard paths through release. Stagger passenger reactions. Hold a safe wide after impact.
+For survival choices repeat a distinctive door color and number across house, circuit and family photo. Hold before and after the outage. Show the spare in hand and both sockets before the reach. Check on a phone with sound off that the cost of the choice is clear.
+Record timestamped failures and verify corrections on the new cut. A container check cannot certify acting or contact.

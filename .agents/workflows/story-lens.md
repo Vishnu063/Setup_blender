@@ -20,3 +20,6 @@ description: Route a screenplay to Pip comic or Nori survival and stop after the
 - 5–10 s. Over Nori's shoulder. The dark house disappears from the wall map. A relay clicks. Hold the empty space.
 - 10–15 s. Close on her eyes, then the fuse in her palm. Nori says “That's my brother's street.” Let the room fall quiet.
 - 15–20 s. Match cut to a second fuse socket. She reaches for her own lamp. Its light flickers as a knock comes from inside the map. Cut on her reaction.
+
+### V2 rehearsal
+For the paired test stories follow pilots/README.md and run bash pilots/run.sh with a fresh private destination. Inspect Pip at 13–19 seconds and Nori at 3–9 and 12–19 seconds against the V2 continuity checks. Label scratch speech and software previews. Confirm final Kokoro timing and native EEVEE frames separately. Keep prior takes and stop for pilot approval.
