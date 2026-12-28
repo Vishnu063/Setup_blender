@@ -22,3 +22,7 @@ Use the existing cast and profile; texture and lighting improvements must
 not replace the approved characters, face system or animation. Never infer
 audio settings from a silent reference. Verify original Kokoro delivery and
 native EEVEE in addition to the visual checklist.
+
+
+## Explicit pure-2D production route
+When the director requests true illustrated 2D (no 3D character aesthetic), route to `.agents/skills/cinematic-2d-puppet-blender/SKILL.md` and `.agents/workflows/cinematic-2d-puppet.md` instead of selecting a 3D profile. Read `production/puppet2d/README.md`. Require a verified 30-second pilot and approval before scaling. Preserve all previous profiles and private asset handling.
