@@ -5,7 +5,7 @@ All illustration planes lie in the XY viewing plane, with tiny Z ordering only.
 import bpy, json, math, os, sys
 from mathutils import Matrix,Vector
 from pathlib import Path
-ROOT=Path(__file__).resolve().parent;ASSET=ROOT/'assets';OUT=ROOT/'deliverables'
+ROOT=Path(__file__).resolve().parent;ASSET=ROOT/'assets';OUT=ROOT/'deliverables';OUT.mkdir(exist_ok=True)
 DIMS={'head_neutral':(224,234,.5,.95),'head_shock':(224,234,.5,.95),'head_determined':(224,234,.5,.95),'torso':(162,192,.5,.87),'upper_arm':(60,116,.5,.11),'forearm':(50,106,.5,.09),'hand_open':(40,63,.47,.11),'hand_grip':(44,58,.45,.10),'thigh':(69,132,.5,.09),'shin':(59,128,.5,.09),'shoe':(91,65,.27,.10),'backpack':(103,107,.51,.12)}
 data=json.loads((ASSET/'action_data.json').read_text())
 names=['Far_Thigh','Far_Shin','Far_Shoe','Near_Thigh','Near_Shin','Near_Shoe','Far_UpperArm','Far_Forearm','Far_Hand','Backpack','Torso','Near_UpperArm','Near_Forearm','Near_Hand','Head']
@@ -128,5 +128,5 @@ rig.animation_data.action=acts['Idle'];s.frame_set(1);bpy.context.view_layer.upd
 print('RIG_REPORT',rep,flush=True)
 if '--render-preview' in sys.argv:
  if '--cpu-preview' in sys.argv:
-  s.render.engine='CYCLES';s.cycles.device='CPU';s.cycles.samples=12
+  s.render.engine='CYCLES';s.cycles.device='CPU';s.cycles.samples=12;s.cycles.transparent_max_bounces=32
  bpy.ops.render.render(write_still=True)
