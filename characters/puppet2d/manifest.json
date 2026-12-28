@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "profile": "cinematic-2d-puppet-blender",
+  "fps": 30,
+  "assets": [
+    {
+      "name": "AuraKid",
+      "file": "AuraKid_V3_1_Puppet.blend",
+      "bytes": 2589264,
+      "sha256": "b874eb83d497e17a824ba7e9e8f3c16fd204b67ddcf8b7f17d57fde0dc13d8ad",
+      "git_blob": "f6d02f33735e1c4c45bba2897f26fb5f2597a88c",
+      "bones": 44,
+      "shape_key_blocks": 22,
+      "actions": 18,
+      "packed_rgba_artwork": true,
+      "unweighted_vertices": 0
+    },
+    {
+      "name": "YellowHood",
+      "file": "YellowHood_V3_1_Puppet.blend",
+      "bytes": 2681969,
+      "sha256": "88f264fb6baabbcc8582b9ab342a9a315d9148f807f8b40bcc7741af25e15320",
+      "git_blob": "98ac35a4c19ba84fcb18d87c4aa88ea687bf2a39",
+      "bones": 44,
+      "shape_key_blocks": 22,
+      "actions": 18,
+      "packed_rgba_artwork": true,
+      "unweighted_vertices": 0
+    }
+  ]
+}
