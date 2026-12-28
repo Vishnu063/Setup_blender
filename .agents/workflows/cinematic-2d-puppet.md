@@ -1,0 +1,10 @@
+---
+description: Generate an original 2D illustrated puppet story with the cinematic-2d-puppet-blender skill. Preserve existing 3D projects and stop after a reviewed 30-second pilot.
+---
+
+1. Read AGENTS.md, .agents/skills/cinematic-2d-puppet-blender/SKILL.md and production/puppet2d/README.md. Explicit pure 2D requests take precedence over Aura, Fantasy and Story Lens defaults.
+2. Locate the supplied original illustration atlas, separated sprite PNGs, illustrated backgrounds, story and licensed narration. Do not invent asset availability or reuse a 3D rig. Build an isolated project with the art and audio privately on the local disk.
+3. Copy the portable puppet source into the private project and place its required sprite files in assets/sprites/. Use python3 build_action_data.py to produce pose data and blender -b -Y --python-exit-code 1 -P build_blender.py to generate the editable rig. This is a single-view cutout rig; add necessary alternate drawings and test them instead of guessing. Inspect the Blender report and actual preview. If native EEVEE is unavailable use a labeled Cycles CPU still, not a fake viewport.
+4. With the real audio timing create a shot-specific standalone 2D compositor script, reuse puppet.py pose/drawing functions, and author explicit contacts, camera, depth layering, narrative transitions and lip-sync only when applicable. The source does not yet generate arbitrary episodes automatically. Reuse artwork and rig; do not rebuild them per shot.
+5. Render the 30-second 1920x1080, 30 FPS pilot, verify full decode and actual contact timing; inspect normal-speed playback/listen. Document limitations and correct only the flagged issues. Save editable private project and rendered preview. Stop for approval.
+6. After approval, divide the complete story into resumable shots; match final narration timing, keep art and characters consistent, and verify the joined final MP4. Record verified lessons without private assets/credentials. Upload via the user's already authorized mechanism if available. Never claim a Drive upload without evidence.
